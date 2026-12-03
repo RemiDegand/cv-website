@@ -19,7 +19,6 @@ Object.assign((window.I18N_FR = window.I18N_FR || {}), {
  "Committed": "Engagé",
  "Curious": "Curieux",
  "Dashboards and reports": "Dashboards et reporting",
- "Data &amp; Business Analyst in Finance &amp; Operations": "Data &amp; Business Analyst en finance &amp; opérations",
  "ETL, data models and dashboards": "ETL, modèles de données et dashboards",
  "Enjoy your visit!": "Bonne visite !",
  "Get it and make it ready to use": "Les récupérer et les rendre exploitables",

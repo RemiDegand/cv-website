@@ -28,10 +28,17 @@ body.home .hero-live { position: relative; overflow: hidden; isolation: isolate;
 .hero-live h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.025em; }
 .hero-live .headline { margin: 6px 0 10px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; background: linear-gradient(90deg, #2563eb, #6d5dfc, #0ea5e9, #2563eb); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 9s linear infinite; }
 @keyframes shine { to { background-position: 300% 0; } }
-/* Headline on 2 lines (3 Dec 2026, user: "Data & Business Analyst in Finance & Operations · AI Automation & Agents") */
-.hero-live .headline { font-size: clamp(1.1rem, 1.75vw, 1.35rem); line-height: 1.35; }
-.hero-live .headline .hl-part { display: block; text-wrap: balance; }
-.hero-live .headline .hl-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Headline on 1 line with a visible "·" (3 Dec 2026, user: "Data & Business Analyst · AI Automation & Agents", a bit smaller).
+   Phones keep 2 lines without the "·" (see the 720px block below), because one line doesn't fit there */
+.hero-live .headline { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.35; }
+.hero-live .headline .hl-part { white-space: nowrap; }
+@media (max-width: 720px) {
+  .hero-live .headline .hl-part { display: block; white-space: normal; text-wrap: balance; }
+  .hero-live .headline .hl-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* "Scroll to explore" always visible under the content (3 Dec 2026, user): the hero keeps room for it at the bottom,
+   and less room at the top, so on a laptop the whole first screen fits */
+@media (min-width: 721px) { body.home .hero-live { padding: 28px 0 96px; } }
 .hero-rotator { margin: 0 0 28px; font-size: 1.15rem; color: var(--text-muted); }
 .rotator { color: var(--text); font-weight: 600; }
 .rotator-caret { display: none; width: 2px; height: 1.15em; margin-left: 3px; vertical-align: -0.2em; background: var(--accent); animation: blink 1s steps(1) infinite; }
