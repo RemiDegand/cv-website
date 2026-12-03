@@ -372,9 +372,8 @@ ${x.figures.map(([k, v]) => `                <li><strong>${esc(k)}</strong><span
   <script>try{if(localStorage.getItem("cv-lang")==="fr")document.documentElement.lang=document.documentElement.dataset.lang="fr"}catch(e){}</script><!-- saved language, before any paint (lang.css / lang.js) -->
   <title>${esc(x.title)} at ${esc(x.company)} | Rémi Degand</title>
   <meta name="description" content="${esc(x.title)} at ${esc(x.company)}: an experience of Rémi Degand.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}</style><!-- Inter served by the site itself, no Google Fonts request (Platform & Data, 3 Dec 2026) -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lang.css"><!-- language switch in the menu -->
   <link rel="stylesheet" href="experience-pages.css"><!-- project cards with a cover (3 Nov 2026) -->
@@ -442,7 +441,6 @@ ${parts.map(([t], k) => `          <a href="#block-${k + 1}"><span class="block-
   <script src="script.js"></script>
   <script src="lang.js" defer></script><!-- EN | FR switch, top right of the menu (9 Nov 2026) -->
   <script src="chatbot.js" defer></script><!-- AI assistant: bubble bottom right + welcome animation (3 Nov 2026) -->
-  <script src="analytics.js" defer></script><!-- Google Analytics 4 + cookie banner, only after consent (10 Nov 2026, Platform & Data) -->
 </body>
 </html>
 `;
