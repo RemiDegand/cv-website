@@ -44,7 +44,7 @@
         <div class="timeline">
           <article class="edu-item" data-school="neoma" tabindex="0" role="button" aria-expanded="false" aria-controls="edu-detail-neoma">
             <span class="edu-level">Master's degree</span>
-            <img src="logos/neoma.png" alt="NEOMA Business School logo" class="edu-logo" width="44" height="44">
+            <img src="logos/neoma.webp" alt="NEOMA Business School logo" class="edu-logo" width="44" height="44">
             <span class="edu-hint" aria-hidden="true">View details →</span>
             <p class="card-date">Sep 2024 – Jan 2028</p>
             <h4>NEOMA Business School</h4>
@@ -52,7 +52,7 @@
           </article>
           <article class="edu-item" data-school="egc" tabindex="0" role="button" aria-expanded="false" aria-controls="edu-detail-egc">
             <span class="edu-level">Bachelor's degree</span>
-            <img src="logos/egc.png" alt="EGC Business School logo" class="edu-logo" width="44" height="44">
+            <img src="logos/egc.webp" alt="EGC Business School logo" class="edu-logo" width="44" height="44">
             <span class="edu-hint" aria-hidden="true">View details →</span>
             <p class="card-date">Sep 2021 – Jun 2024</p>
             <h4>EGC Lille</h4>
@@ -60,7 +60,7 @@
           </article>
           <article class="edu-item" data-school="genech" tabindex="0" role="button" aria-expanded="false" aria-controls="edu-detail-genech">
             <span class="edu-level">High school</span>
-            <img src="logos/institut-de-genech.png" alt="Institut de Genech logo" class="edu-logo" width="44" height="44">
+            <img src="logos/institut-de-genech.webp" alt="Institut de Genech logo" class="edu-logo" width="44" height="44">
             <span class="edu-hint" aria-hidden="true">View details →</span>
             <p class="card-date">Sep 2018 – Jun 2021</p>
             <h4>Institut de Genech</h4>
@@ -73,7 +73,7 @@
         <template id="detail-neoma">
           <header class="card-header">
             <div class="card-title">
-              <img src="logos/neoma.png" alt="NEOMA Business School logo" class="card-logo" width="48" height="48">
+              <img src="logos/neoma.webp" alt="NEOMA Business School logo" class="card-logo" width="48" height="48" loading="lazy" decoding="async">
               <div>
                 <h2 class="edu-detail-title">NEOMA Business School</h2>
                 <p class="card-org">Master in Management · Business Analytics, English Track</p>
@@ -95,8 +95,8 @@
               <p class="edu-year-title"><strong>Gap year</strong><span class="edu-year-date">2025 – 2026</span></p>
               <!-- Small tiles linking to the matching card on the Experience page -->
               <div class="edu-exps">
-                <a href="experience.html#glovo" class="edu-exp" style="--brand: #FED42A"><img src="logos/glovo.png" alt="Glovo logo" width="32" height="32"><span>Forecasting Analyst Intern</span></a>
-                <a href="experience.html#oslo" class="edu-exp" style="--brand: #D3A26E"><img src="logos/oslo.png" alt="OSLO logo" width="32" height="32"><span>Data Analyst Intern</span></a>
+                <a href="experience.html#glovo" class="edu-exp" style="--brand: #FED42A"><img src="logos/glovo.webp" alt="Glovo logo" width="32" height="32" loading="lazy" decoding="async"><span>Forecasting Analyst Intern</span></a>
+                <a href="experience.html#oslo" class="edu-exp" style="--brand: #D3A26E"><img src="logos/oslo.webp" alt="OSLO logo" width="32" height="32" loading="lazy" decoding="async"><span>Data Analyst Intern</span></a>
               </div>
             </li>
             <li>
@@ -109,7 +109,7 @@
         <template id="detail-egc">
           <header class="card-header">
             <div class="card-title">
-              <img src="logos/egc.png" alt="EGC Business School logo" class="card-logo" width="48" height="48">
+              <img src="logos/egc.webp" alt="EGC Business School logo" class="card-logo" width="48" height="48" loading="lazy" decoding="async">
               <div>
                 <h2 class="edu-detail-title">EGC Lille</h2>
                 <p class="card-org">Bachelor's Degree in Business, Marketing &amp; Financial Management · French Track</p>
@@ -122,7 +122,7 @@
               <p class="edu-year-title"><strong>Year 3</strong><span class="edu-year-date">2023 – 2024</span></p>
               <p class="edu-courses">Financial Analysis · Actual Costs · Forecast Costs · Supply Chain (Purchasing)</p>
               <div class="edu-exps">
-                <a href="experience.html#pain-de-minuit" class="edu-exp" style="--brand: #BA9B6D"><img src="logos/pain-de-minuit.png" alt="Pain de Minuit logo" width="32" height="32"><span>Business Developer Intern</span></a>
+                <a href="experience.html#pain-de-minuit" class="edu-exp" style="--brand: #BA9B6D"><img src="logos/pain-de-minuit.webp" alt="Pain de Minuit logo" width="32" height="32" loading="lazy" decoding="async"><span>Business Developer Intern</span></a>
               </div>
             </li>
             <li>
@@ -139,7 +139,7 @@
         <template id="detail-genech">
           <header class="card-header">
             <div class="card-title">
-              <img src="logos/institut-de-genech.png" alt="Institut de Genech logo" class="card-logo" width="48" height="48">
+              <img src="logos/institut-de-genech.webp" alt="Institut de Genech logo" class="card-logo" width="48" height="48" loading="lazy" decoding="async">
               <div>
                 <h2 class="edu-detail-title">Institut de Genech</h2>
                 <p class="card-org">French General Baccalaureate · Mathematics, Economic &amp; Social Sciences</p>
@@ -176,5 +176,6 @@
   <script src="education-fx.js"></script>
   <script src="lang.js" defer></script><!-- EN | FR switch, top right of the menu (9 Nov 2026) -->
   <script src="chatbot.js" defer></script><!-- AI assistant: bubble bottom right + welcome animation (3 Nov 2026) -->
+  <script src="motion.js" defer></script><!-- pauses looping animations off screen or in a hidden tab (3 Dec 2026) -->
 </body>
 </html>

@@ -90,7 +90,7 @@
   font-size: 0.75rem; font-weight: 600; pointer-events: none; transform: translateX(-50%);
   box-shadow: 0 6px 16px rgba(16, 24, 40, 0.25); transition: opacity 0.3s ease; animation: hint-bob 1.6s ease-in-out infinite;
 }
-.monitor-screen:not(.has-scroll) .scroll-hint, .monitor-screen.is-scrolled .scroll-hint { opacity: 0; }
+.monitor-screen:not(.has-scroll) .scroll-hint, .monitor-screen.is-scrolled .scroll-hint { opacity: 0; animation: none; }   /* hidden: stop the bob too (3 Dec 2026, speed) */
 @keyframes hint-bob { 50% { transform: translate(-50%, 4px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
 

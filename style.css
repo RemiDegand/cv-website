@@ -636,7 +636,7 @@ html:has(.block-nav) { scroll-padding-top: calc(var(--menu-height) + 64px); }   
    then the items of .reveal-stagger lists (chat messages, bullets, steps, pills, tags).
    The line to the next block draws itself once the block's title is shown.
    Without JavaScript or with "reduce motion", .reveal-on is never added: everything is shown. */
-.reveal-on .reveal > *, .reveal-on .reveal .reveal-stagger > * { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.12s); }
+.reveal-on .reveal > *, .reveal-on .reveal .reveal-stagger > * { opacity: 0; transform: translateY(16px); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--d, 0s) + min(var(--i, 0) * 0.05s, 0.25s)); }   /* shorter and quicker (Web Designer, 3 Dec 2026, speed: was 0.5s fades, 0.12s per element, no cap) */
 .reveal-on .reveal > .reveal-stagger { transform: none; }   /* a list fades in, its items move up */
 .reveal-on .reveal.is-visible > *, .reveal-on .reveal.is-visible .reveal-stagger > * { opacity: 1; transform: none; }
 .reveal-on .block-head:not(.is-visible) .block-num { transform: scale(0.6); }

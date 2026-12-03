@@ -247,8 +247,13 @@ document.querySelectorAll(".report").forEach((report) => {
   people.forEach((icon, p) => icon.addEventListener("click", () => {
     if (byTeam) { team = p; show(current); } else show(p);
   }));
-  // Load the hidden pages once the page is ready, so switching team is instant
-  window.addEventListener("load", () => report.querySelectorAll("img").forEach((img) => (img.loading = "eager")));
+  // Hidden pages load only when the visitor is about to open them (hover, focus or touch of a tab, an arrow or a
+  // team icon), not all at once after the page loads: ~2 MB less on phones (Web Designer, 3 Dec 2026, speed)
+  const warm = (t, k) => { const p = t >= 0 && t < tabs.length && panel(t, k); if (p) p.querySelectorAll("img").forEach((img) => (img.loading = "eager")); };
+  const onIntent = (el, fn) => ["pointerenter", "focus", "touchstart"].forEach((type) => el.addEventListener(type, fn, { passive: true }));   // cheap to repeat: an image already loading is left alone
+  tabs.forEach((tab, t) => onIntent(tab, () => warm(t, team)));
+  arrows.forEach((arrow) => onIntent(arrow, () => { warm(current - 1, team); warm(current + 1, team); }));
+  people.forEach((icon, p) => onIntent(icon, () => (byTeam ? warm(current, p) : warm(p, 0))));
   show(0);
 });
 
@@ -293,7 +298,7 @@ if (reveals.length && "IntersectionObserver" in window && !matchMedia("(prefers-
   // Show every hidden part up to (and including) index `last`, one after the other
   const showUpTo = (last) => {
     reveals.slice(0, last + 1).filter((el) => !el.classList.contains("is-visible")).forEach((el, i) => {
-      el.style.setProperty("--d", `${Math.min(i * 0.3, 1.2)}s`);
+      el.style.setProperty("--d", `${Math.min(i * 0.1, 0.3)}s`);   // was 0.3 s per part, up to 1.2 s (Web Designer, 3 Dec 2026, speed)
       el.classList.add("is-visible");
       observer.unobserve(el);
     });
@@ -301,7 +306,7 @@ if (reveals.length && "IntersectionObserver" in window && !matchMedia("(prefers-
   const observer = new IntersectionObserver((entries) => {
     const seen = entries.filter((e) => e.isIntersecting).map((e) => reveals.indexOf(e.target));
     if (seen.length) showUpTo(Math.max(...seen));
-  }, { rootMargin: "0px 0px -20% 0px" });   // a part appears once it's a fifth of the way up the screen
+  }, { rootMargin: "0px 0px -6% 0px" });   // a part appears as soon as it is on screen (was a fifth of the way up; Web Designer, 3 Dec 2026, speed)
   reveals.forEach((el) => observer.observe(el));
   // At the bottom of the page (or on a screen taller than the page), show whatever is left
   const showRest = () => {

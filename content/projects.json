@@ -1,8 +1,8 @@
 {
   "_about": "DISPLAY space: the short summary of each project shown on the website. Run `node tools/build-projects.js` after a change: it rebuilds the cards on projects.html and the Key projects carousel on index.html. Everything else known about a project (context, details, open questions) lives in knowledge/projects/<id>.md, for the chatbot. The project pages (project-<id>.html) are still edited by hand. Filters on the Projects page: \"areas\" = the business area(s) the project was built for (2 only when it really served 2 teams), \"ai\" = AI is part of the final tool (not just used to build it).",
   "companies": {
-    "glovo": { "name": "Glovo", "industry": "Delivery Platform", "logo": "logos/glovo.png", "brand": "#FED42A" },
-    "oslo": { "name": "OSLO", "industry": "IT & SaaS Solutions", "logo": "logos/oslo.png", "brand": "#D3A26E" }
+    "glovo": { "name": "Glovo", "industry": "Delivery Platform", "logo": "logos/glovo.webp", "brand": "#FED42A" },
+    "oslo": { "name": "OSLO", "industry": "IT & SaaS Solutions", "logo": "logos/oslo.webp", "brand": "#D3A26E" }
   },
   "categories": [
     { "id": "apps-tools", "name": "Apps & Tools", "icon": "app-window", "description": "Apps and calculation tools that teams use day to day." },

@@ -10,7 +10,7 @@ const { projects, companies } = JSON.parse(fs.readFileSync(path.join(root, "cont
 const esc = (s) => s.replace(/&(?!amp;|#)/g, "&amp;");
 const experiences = [
   {
-    id: "glovo", brand: "#FED42A", logo: "logos/glovo.png", company: "Glovo", industry: "Delivery Platform", site: "https://glovoapp.com",
+    id: "glovo", brand: "#FED42A", logo: "logos/glovo.webp", company: "Glovo", industry: "Delivery Platform", site: "https://glovoapp.com",
     title: "Forecasting Analyst Intern",
     lead: "Forecasting Analyst in the Supply Operations department, for the PLECA market. Forecasted weekly rider demand and designed tools for the forecasting team.",
     facts: [["When", "Mar – Sep 2026"], ["Where", "Barcelona, Spain"], ["Timing", "Gap year · 2nd internship"]],
@@ -74,7 +74,7 @@ ${cardList.map((c) => `                <li><div class="xp-cards">\n${c}\n       
     ],
   },
   {
-    id: "oslo", brand: "#D3A26E", logo: "logos/oslo.png", company: "OSLO", industry: "IT & SaaS Solutions", site: "https://oslo.fr",
+    id: "oslo", brand: "#D3A26E", logo: "logos/oslo.webp", company: "OSLO", industry: "IT & SaaS Solutions", site: "https://oslo.fr",
     title: "Data Analyst Intern",
     lead: "Analyst in the Information Systems department. Improved data reliability to build KPIs for steering the business, and created BI tools for the software OSLO distributes.",
     facts: [["When", "Sep – Dec 2025"], ["Where", "Villeneuve d'Ascq, France"], ["Timing", "Gap year · 1st internship"]],
@@ -157,7 +157,7 @@ ${cards(["sales-performance-reporting"])}
     ],
   },
   {
-    id: "treasurer", brand: "#E1311D", logo: "logos/envie-dsup.png", company: "Envie d'Sup", industry: "State-Supported NPO", site: "https://www.cordeesdelareussite.fr/",
+    id: "treasurer", brand: "#E1311D", logo: "logos/envie-dsup.webp", company: "Envie d'Sup", industry: "State-Supported NPO", site: "https://www.cordeesdelareussite.fr/",
     title: "Treasurer",
     lead: "Ran the finances of a state-supported non-profit in education.",   // user, 7 Nov 2026: no repeat of the context or of the Timing line
     facts: [["When", "Dec 2024 – Jun 2025"], ["Where", "Rouen, France"], ["Timing", "Master's year 1 · Alongside classes"]],
@@ -209,7 +209,7 @@ ${cards(["sales-performance-reporting"])}
     ],
   },
   {
-    id: "pain-de-minuit", brand: "#BA9B6D", logo: "logos/pain-de-minuit.png", company: "Pain de Minuit", industry: "Craft Brewery", site: "https://pain-de-minuit.com",
+    id: "pain-de-minuit", brand: "#BA9B6D", logo: "logos/pain-de-minuit.webp", company: "Pain de Minuit", industry: "Craft Brewery", site: "https://pain-de-minuit.com",
     title: "Business Developer Intern",
     lead: "Developed the B2B sales of a craft brewery start-up.",   // 7 Nov 2026: the card's sentence would repeat the mission below
     facts: [["When", "Feb – Jul 2024"], ["Where", "Nieppe, France"], ["Timing", "Bachelor's year 3 · Final internship"]],
@@ -441,6 +441,7 @@ ${parts.map(([t], k) => `          <a href="#block-${k + 1}"><span class="block-
   <script src="script.js"></script>
   <script src="lang.js" defer></script><!-- EN | FR switch, top right of the menu (9 Nov 2026) -->
   <script src="chatbot.js" defer></script><!-- AI assistant: bubble bottom right + welcome animation (3 Nov 2026) -->
+  <script src="motion.js" defer></script><!-- pauses looping animations off screen or in a hidden tab (3 Dec 2026) -->
 </body>
 </html>
 `;

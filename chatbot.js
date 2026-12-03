@@ -66,7 +66,9 @@
   const css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = "chatbot.css";
-  css.onload = build;
+  // Build once the page is idle, so Ada never slows the page while it loads (3 Dec 2026, speed: ~430 ms of script at load)
+  const whenIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
+  css.onload = () => whenIdle(build);
   document.head.append(css);
 
   function build() {
@@ -106,17 +108,17 @@
 
     // ----- Conversation (kept while the visitor moves between pages) -----
     const history = store.get("history") || [];   // [{ who: "bot" | "user", text }]
-    function addMessage(who, text, save = true) {
+    function addMessage(who, text, save = true, scroll = true) {
       // bot texts come from ANSWERS (trusted HTML) or from the backend (escaped); user text is always escaped
       const html = who === "user" ? escapeHtml(text) : text;
       const msg = make(`<div class="cva-msg ${who}">${who === "bot" ? avatar() : ""}<div class="cva-bubble">${html}</div></div>`);
       log.append(msg);
-      log.scrollTop = log.scrollHeight;
+      if (scroll) log.scrollTop = log.scrollHeight;   // reading scrollHeight forces a layout: skipped while the closed panel is filled
       if (save) { history.push({ who, text }); store.set("history", history.slice(-40)); }
       return msg;
     }
-    if (history.length) history.forEach((m) => addMessage(m.who, m.text, false));
-    else addMessage("bot", GREETING);
+    if (history.length) history.forEach((m) => addMessage(m.who, m.text, false, false));   // the panel scrolls down when it opens
+    else addMessage("bot", GREETING, true, false);
 
     ANSWERS.forEach((item) => {
       const chip = make(`<button type="button">${item.chip}</button>`);

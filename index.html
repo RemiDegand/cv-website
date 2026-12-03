@@ -57,8 +57,8 @@
           <!-- No buttons in the hero (user, 4 Nov 2026): Download CV and LinkedIn removed; both stay on the Contact page. No AI assistant button either (3 Nov): the chatbot is the bubble at the bottom right -->
         </div>
         <div class="hero-visual">
-          <!-- profile.jpg = 600x600 web version of photo2.jpg -->
-          <div class="photo-ring"><img src="profile.jpg" alt="Portrait of Rémi Degand" class="hero-photo" width="220" height="220"></div>
+          <!-- profile-440.jpg = 440x440 web version of photo2.jpg (was profile.jpg 600x600; 3 Dec 2026, speed) -->
+          <div class="photo-ring"><img src="profile-440.jpg" alt="Portrait of Rémi Degand" class="hero-photo" width="220" height="220"></div>
           <span class="float-chip chip-status"><i class="pulse" aria-hidden="true"></i>Open to opportunities · May 2027</span>
           <span class="float-chip chip-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Forecasting</span>
           <span class="float-chip chip-b" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL</span>
@@ -82,17 +82,17 @@
           <p class="marquee-label">Where I've worked and volunteered</p>
           <div class="marquee-viewport">
             <ul class="marquee-track">
-              <li><img src="logos/glovo.png" alt="" width="40" height="40">Glovo</li>
-              <li><img src="logos/oslo.png" alt="" width="40" height="40">OSLO</li>
-              <li><img src="logos/envie-dsup.png" alt="" width="40" height="40">Envie d'Sup</li>
-              <li><img src="logos/pain-de-minuit.png" alt="" width="40" height="40">Pain de Minuit</li>
-              <li><img src="logos/hilton.png" alt="" width="40" height="40">Hilton</li>
-              <li><img src="logos/decathlon.png" alt="" width="40" height="40">Decathlon</li>
-              <li><img src="logos/intermarche.png" alt="" width="40" height="40">Intermarché</li>
-              <li><img src="logos/florimond-desprez.png" alt="" width="40" height="40">Florimond Desprez</li>
-              <li><img src="logos/europevent.png" alt="" width="40" height="40">EuropEvent</li>
-              <li><img src="logos/egc.png" alt="" width="40" height="40">EGC Lille</li>
-              <li><img src="logos/cheer-up.png" alt="" width="40" height="40">Cheer Up</li>
+              <li><img src="logos/glovo.webp" alt="" width="40" height="40">Glovo</li>
+              <li><img src="logos/oslo.webp" alt="" width="40" height="40">OSLO</li>
+              <li><img src="logos/envie-dsup.webp" alt="" width="40" height="40">Envie d'Sup</li>
+              <li><img src="logos/pain-de-minuit.webp" alt="" width="40" height="40">Pain de Minuit</li>
+              <li><img src="logos/hilton.webp" alt="" width="40" height="40">Hilton</li>
+              <li><img src="logos/decathlon.webp" alt="" width="40" height="40">Decathlon</li>
+              <li><img src="logos/intermarche.webp" alt="" width="40" height="40">Intermarché</li>
+              <li><img src="logos/florimond-desprez.webp" alt="" width="40" height="40">Florimond Desprez</li>
+              <li><img src="logos/europevent.webp" alt="" width="40" height="40">EuropEvent</li>
+              <li><img src="logos/egc.webp" alt="" width="40" height="40">EGC Lille</li>
+              <li><img src="logos/cheer-up.webp" alt="" width="40" height="40">Cheer Up</li>
             </ul>
           </div>
         </div>
@@ -263,6 +263,7 @@
   <script src="script.js"></script>
   <script src="lang.js" defer></script><!-- EN | FR switch, top right of the menu (9 Nov 2026) -->
   <script src="chatbot.js" defer></script><!-- AI assistant: bubble bottom right + welcome animation (3 Nov 2026) -->
+  <script src="motion.js" defer></script><!-- pauses looping animations off screen or in a hidden tab (3 Dec 2026) -->
   <script src="home.js"></script>
 </body>
 </html>
