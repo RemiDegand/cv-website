@@ -8,6 +8,9 @@
   <meta name="description" content="Online CV of Rémi Degand, Analyst profile in tech.">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}</style><!-- Inter served by the site itself, no Google Fonts request (Platform & Data, 3 Dec 2026) -->
+  <link rel="preload" href="fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/patrick-hand-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:"Kalam";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/kalam-700-latin.woff2) format("woff2")}@font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/patrick-hand-latin.woff2) format("woff2")}</style><!-- handwriting of the welcome letter (Web Designer, 3 Dec 2026) -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lang.css"><!-- language switch in the menu -->
   <link rel="stylesheet" href="home.css"><!-- Home only: dynamic hero, numbers, logo strip, toolbox, 5 words (3-5 Nov 2026) -->
@@ -47,13 +50,14 @@
           <h1>Rémi Degand</h1>
           <!-- Headline decided 12 Oct 2026; the pitch of 3 Nov (MiM at NEOMA, MSc Business Analytics; internship, VIE or full-time from May 2027) now lives in the path below -->
           <p class="headline">Data &amp; Business Analyst</p>
-          <p class="hero-rotator"><span class="sr-only">I build forecasts, dashboards, data models, AI tools and automations.</span><span aria-hidden="true">I build <span class="rotator" data-words="forecasts|dashboards|data models|AI tools|automations">forecasts, dashboards and AI tools</span><span class="rotator-caret"></span></span></p>
-          <ol class="journey" aria-label="My path">
-            <!-- Simplified 4 Nov 2026 (user): fewer words, no boxes -->
-            <li class="j-step j-past"><span class="j-dot"></span><div class="j-card"><span class="j-label">Before</span><strong>2 Analyst internships</strong><span class="j-sub">In data-driven companies</span></div></li>
-            <li class="j-step j-now"><span class="j-dot"></span><div class="j-card"><span class="j-label">Now</span><strong>Final year of Master</strong><span class="j-sub">NEOMA BS · MiM<span class="j-track">Business Analytics</span></span></div></li>
-            <li class="j-step j-next"><span class="j-dot"></span><div class="j-card"><span class="j-label">Next</span><strong>Analyst in a data-driven company</strong></div></li>
-          </ol>
+          <!-- Welcome letter (3 Dec 2026, user chose proposal A; text by the user). It replaces the typed line
+               "I build …" and the Before → Now → Next path, which said the same things (both are in git history before this date). -->
+          <article class="letter" aria-label="A word from Rémi">
+            <p class="letter-hi">Hi there!</p>
+            <p class="letter-body">I'm in the final year of my Master in Management at NEOMA Business School, majoring in Business Analytics. I like to grow in a stimulating, challenging environment where I can take ownership. I'm looking for an Analyst role in a data-driven company, available from May 2027 for a final internship, a VIE or a first full-time role.</p>
+            <p class="letter-bye">Enjoy your visit!</p>
+            <p class="letter-sign">Rémi</p>
+          </article>
           <!-- No buttons in the hero (user, 4 Nov 2026): Download CV and LinkedIn removed; both stay on the Contact page. No AI assistant button either (3 Nov): the chatbot is the bubble at the bottom right -->
         </div>
         <div class="hero-visual">
