@@ -55,6 +55,11 @@
     return FALLBACK;
   }
 
+  // "Welcomed" also in localStorage for 30 minutes: a safety net if the tab's sessionStorage is lost or not shared
+  const WELCOME_KEY = "cva-welcomed-at", WELCOME_FOR = 30 * 60 * 1000;
+  const welcomedRecently = () => { try { return Date.now() - Number(localStorage.getItem(WELCOME_KEY) || 0) < WELCOME_FOR; } catch { return false; } };
+  const markWelcomed = () => { store.set("welcomed", true); try { localStorage.setItem(WELCOME_KEY, String(Date.now())); } catch { /* private mode: fine */ } };
+
   // ----- Small helpers -----
   const face = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse class="eye" cx="14.5" cy="18" rx="3" ry="4.2"/><ellipse class="eye" cx="25.5" cy="18" rx="3" ry="4.2"/><path class="smile" d="M14.5 26q5.5 4.5 11 0"/></svg>';
   const avatar = (extra = "") => `<span class="cva-avatar ${extra}" aria-hidden="true">${face}</span>`;
@@ -68,7 +73,11 @@
   css.href = "chatbot.css";
   // Build once the page is idle, so Ada never slows the page while it loads (3 Dec 2026, speed: ~430 ms of script at load)
   const whenIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
-  css.onload = () => whenIdle(build);
+  // A page Chrome loads in advance (e.g. while the address is typed) runs with a throw-away copy of sessionStorage:
+  // Ada waits until the page is really shown, or her "welcomed" note is lost and the welcome plays again on the
+  // next page (3 Dec 2026, user: "the animation appears again on the first change of page")
+  const start = () => whenIdle(build);
+  css.onload = () => (document.prerendering ? document.addEventListener("prerenderingchange", start, { once: true }) : start());
   document.head.append(css);
 
   function build() {
@@ -176,12 +185,12 @@
     }
 
     // ----- Welcome animation: first page of the visit only -----
-    if (store.get("welcomed") || reduce) {
-      store.set("welcomed", true);
+    if (store.get("welcomed") || welcomedRecently() || reduce) {
+      markWelcomed();
       setTimeout(showTip, 1500);
       return;
     }
-    store.set("welcomed", true);
+    markWelcomed();
     welcome(root, launcher).then(() => setTimeout(showTip, 400));
   }
 
