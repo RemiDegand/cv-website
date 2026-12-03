@@ -28,10 +28,6 @@ body.home .hero-live { position: relative; overflow: hidden; isolation: isolate;
 .hero-live h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.025em; }
 .hero-live .headline { margin: 6px 0 10px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; background: linear-gradient(90deg, #2563eb, #6d5dfc, #0ea5e9, #2563eb); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 9s linear infinite; }
 @keyframes shine { to { background-position: 300% 0; } }
-/* Headline on 2 lines (3 Dec 2026, user: "Data & Business Analyst in Finance & Operations · AI Automation & Agents") */
-.hero-live .headline { font-size: clamp(1.1rem, 1.75vw, 1.35rem); line-height: 1.35; }
-.hero-live .headline .hl-part { display: block; text-wrap: balance; }
-.hero-live .headline .hl-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-rotator { margin: 0 0 28px; font-size: 1.15rem; color: var(--text-muted); }
 .rotator { color: var(--text); font-weight: 600; }
 .rotator-caret { display: none; width: 2px; height: 1.15em; margin-left: 3px; vertical-align: -0.2em; background: var(--accent); animation: blink 1s steps(1) infinite; }
@@ -52,13 +48,14 @@ body.home .hero-live { position: relative; overflow: hidden; isolation: isolate;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 18px 40px rgba(16, 24, 40, 0.1); transform: rotate(-1.2deg); }
 .letter::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; margin-left: -48px; border-radius: 2px; background: rgba(195, 213, 255, 0.75); transform: rotate(2deg); }   /* the tape */
 .letter p { margin: 0; }
-.letter-hi { margin-bottom: 0 !important; font: 700 1.15rem/28px "Kalam", cursive; color: var(--accent); text-wrap: balance; }   /* same size as "Enjoy your visit!" (handwriting reads like the letter text at this size), in blue (user, 3 Dec 2026); balance: a wrapped greeting never leaves one word alone */
+.letter-hi { margin-bottom: 6px !important; font: 700 1.55rem/1.2 "Kalam", cursive; color: var(--accent); text-wrap: balance; }   /* big greeting again (3 Dec 2026, user's screenshot) */   /* same size as "Enjoy your visit!" (handwriting reads like the letter text at this size), in blue (user, 3 Dec 2026); balance: a wrapped greeting never leaves one word alone */
 .letter-body { font-size: 0.98rem; line-height: 28px; color: var(--text); }   /* 28px = the ruled lines */
 .letter-bye { margin-top: 4px !important; font: 700 1.15rem/28px "Kalam", cursive; color: var(--text); }
 .letter-sign { margin: -6px 6px 0 0 !important; text-align: right; font: 2rem/1 "Patrick Hand", cursive; color: var(--accent); transform: rotate(-4deg); }
 @media (max-width: 720px) {
   .letter { margin-top: 16px; padding: 20px 18px 10px; transform: none; }
-  .letter-hi, .letter-bye { font-size: 1.08rem; line-height: 26px; }
+  .letter-hi { font-size: 1.35rem; }
+  .letter-bye { font-size: 1.08rem; line-height: 26px; }
   .letter-body { font-size: 0.93rem; line-height: 26px; }
   .letter { background: repeating-linear-gradient(180deg, transparent 0 25px, #eef1f8 25px 26px) 0 16px, #fffdf7; }
   .letter-bye { line-height: 26px; }
