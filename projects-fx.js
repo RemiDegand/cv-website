@@ -45,7 +45,25 @@
     .observe(overview, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
 
   const menuHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--menu-height")) || 64;
-  let current = null, queued = false;
+  // Where a section's top lands after a click on its tile or link: the page's scroll-padding + the section's scroll-margin.
+  // A section is "current" from that line (plus a little room) down, so a clicked category is always the one selected
+  // (3 Dec 2026, user: a click on Dashboards & Reporting selected Automation; the line was 40 px above the landing point).
+  const landing = (section) => {
+    const px = (v) => parseFloat(v) || 0;
+    return px(getComputedStyle(document.documentElement).scrollPaddingTop) + px(getComputedStyle(section).scrollMarginTop);
+  };
+  let current = null, queued = false, pinned = null, unpin = 0;
+  // A click on a tile or a bar link keeps its category selected while the page scrolls to it (even if the end of the
+  // page stops the scroll before the section reaches the line); any scroll by the visitor afterwards frees it again.
+  const release = () => { if (pinned) { pinned = null; clearTimeout(unpin); queue(); } };
+  [...tiles, ...links].forEach((a) => a.addEventListener("click", () => {
+    const section = document.getElementById(a.getAttribute("href").slice(1));
+    if (!section || section.hidden) return;
+    pinned = section;
+    clearTimeout(unpin);
+    unpin = setTimeout(() => { addEventListener("wheel", release, { once: true, passive: true }); addEventListener("touchstart", release, { once: true, passive: true }); addEventListener("keydown", release, { once: true }); }, 50);
+    queue();
+  }));
   const moveBar = (link) => {
     if (!link || link.hidden) { bar.style.width = "0px"; return; }
     bar.style.width = link.offsetWidth + "px";
@@ -55,11 +73,17 @@
     queued = false;
     const top = menuHeight();
     nav.classList.toggle("is-shown", overview.getBoundingClientRect().bottom < top);
-    // current category: the last visible section whose top has passed under the bar
-    const line = top + 90;
+    // current category: the clicked one while the page scrolls to it; otherwise the last visible section whose top has
+    // reached the landing line; at the very end of the page, the last section if it is on screen
+    const shown = sections.filter((s) => !s.hidden);
     let found = null;
-    sections.forEach((section) => { if (!section.hidden && section.getBoundingClientRect().top <= line) found = section; });
-    if (!found) found = sections.find((s) => !s.hidden) || null;
+    if (pinned && !pinned.hidden) found = pinned;
+    else {
+      shown.forEach((section) => { if (section.getBoundingClientRect().top <= landing(section) + 40) found = section; });
+      const last = shown[shown.length - 1];
+      if (last && innerHeight + scrollY >= document.documentElement.scrollHeight - 2 && last.getBoundingClientRect().top < innerHeight * 0.6) found = last;
+      if (!found) found = shown[0] || null;
+    }
     if (found !== current) {
       current = found;
       sections.forEach((s) => s.classList.toggle("is-current", s === current));

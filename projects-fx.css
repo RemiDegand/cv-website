@@ -34,7 +34,7 @@
 .proj-nav-bar { position: absolute; bottom: 0; left: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 /* the bar takes no room in the page (its height is taken back below it), so nothing jumps when it appears */
 .proj-nav { margin-bottom: -46px; }
-.pfx .cat-section { scroll-margin-top: calc(var(--menu-height) + 64px); }
+.pfx .cat-section { scroll-margin-top: 62px; }   /* added to the page's scroll-padding (= the menu): the section lands just under the category bar (46px + 16px). Was menu + 64px, so it landed 82px under the bar (3 Dec 2026) */
 
 /* --- Section heads: icon pops in, title comes up (.in from JS) --- */
 .pfx .cat-section-head .cat-icon { transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1), background-color 0.25s ease, color 0.25s ease; }
