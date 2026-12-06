@@ -6,7 +6,7 @@
 // A new looping animation = add its block to BLOCKS.
 (() => {
   const BLOCKS = [
-    ".hero-live", ".marquee", ".pl-stages",                    // Home: hero (blobs, ring, chips, pings…), logo strip, toolbox pipe
+    ".hero-live", ".emp-band", ".mystory-line", ".pl-stages",    // Home: hero, companies band, My story ring, toolbox pipe
     ".page-scroll-mouse", ".scroll-hint",                      // project pages: "scroll" mouse, screenshot hint
     ".xp-dot", ".xp-more-arrow",                               // Experiences: timeline dots, "see more" arrow
     ".edu-pick-icon", ".edu-pick-arrow", ".edu-pick-preview",  // Education

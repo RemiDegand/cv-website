@@ -57,21 +57,25 @@ body.home .hero-live { position: relative; overflow: hidden; isolation: isolate;
 
 /* --- Welcome letter (3 Dec 2026, user chose proposal A): a cream note pinned under the name with a strip of tape,
    lined like writing paper, greeting and goodbye in handwriting, signed "Rémi". Replaces the typed line and the path. --- */
-.letter { position: relative; max-width: 560px; margin: 22px 0 0; padding: 26px 30px 12px; border: 1px solid #efe9da; border-radius: 6px;
-  background: repeating-linear-gradient(180deg, transparent 0 27px, #eef1f8 27px 28px) 0 18px, #fffdf7;
+.letter { position: relative; max-width: 620px; margin: 22px 0 0; padding: 26px 30px 12px; border: 1px solid #efe9da; border-radius: 6px;
+  background: #fffdf7;   /* ruled lines now drawn per paragraph (.letter-body, .letter-bye), so paragraphs can have a gap (6 Dec 2026) */
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 18px 40px rgba(16, 24, 40, 0.1); transform: rotate(-1.2deg); }
 .letter::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; margin-left: -48px; border-radius: 2px; background: rgba(195, 213, 255, 0.75); transform: rotate(2deg); }   /* the tape */
 .letter p { margin: 0; }
-.letter-hi { margin-bottom: 6px !important; font: 700 1.55rem/1.2 "Kalam", cursive; color: var(--accent); text-wrap: balance; }   /* big greeting again (3 Dec 2026, user's screenshot) */   /* same size as "Enjoy your visit!" (handwriting reads like the letter text at this size), in blue (user, 3 Dec 2026); balance: a wrapped greeting never leaves one word alone */
-.letter-body { font-size: 0.98rem; line-height: 28px; color: var(--text); }   /* 28px = the ruled lines */
-.letter-bye { margin-top: 4px !important; font: 700 1.15rem/28px "Kalam", cursive; color: var(--text); }
+.letter-hi { margin-bottom: 16px !important; font: 700 1.55rem/1.2 "Kalam", cursive; color: var(--accent); text-wrap: balance; }   /* big greeting again (3 Dec 2026, user's screenshot) */   /* same size as "Enjoy your visit!" (handwriting reads like the letter text at this size), in blue (user, 3 Dec 2026); balance: a wrapped greeting never leaves one word alone */
+.letter-body { font-size: 0.98rem; line-height: 28px; color: var(--text); text-align: justify; }   /* 28px = the ruled lines. 6 Dec 2026 (general agent, user): 3 paragraphs, justified (a first-line indent was tried and refused; a gap would break the ruled lines and make the note taller), letter 620px wide (was 560px) so it takes fewer lines (text-wrap: pretty removed: with justify it left wide gaps between words) */
+.letter-body, .letter-bye { background: repeating-linear-gradient(180deg, transparent 0 27px, #eef1f8 27px 28px); }   /* one rule under each line of text */
+.letter-body + .letter-body { margin-top: 10px; }   /* space between paragraphs, smaller than the 16px under the greeting (user, 6 Dec 2026) */
+.letter-bye { margin-top: 10px !important; font: 700 1.15rem/28px "Kalam", cursive; color: var(--text); }
 .letter-sign { margin: -6px 6px 0 0 !important; text-align: right; font: 2rem/1 "Patrick Hand", cursive; color: var(--accent); transform: rotate(-4deg); }
 @media (max-width: 720px) {
   .letter { margin-top: 16px; padding: 20px 18px 10px; transform: none; }
-  .letter-hi { font-size: 1.35rem; }
+  .letter-hi { font-size: 1.35rem; margin-bottom: 12px !important; }
   .letter-bye { font-size: 1.08rem; line-height: 26px; }
   .letter-body { font-size: 0.93rem; line-height: 26px; }
-  .letter { background: repeating-linear-gradient(180deg, transparent 0 25px, #eef1f8 25px 26px) 0 16px, #fffdf7; }
+  .letter-body, .letter-bye { background: repeating-linear-gradient(180deg, transparent 0 25px, #eef1f8 25px 26px); }
+  .letter-body + .letter-body { margin-top: 8px; }
+  .letter-bye { margin-top: 8px !important; }
   .letter-bye { line-height: 26px; }
   .letter-sign { font-size: 1.7rem; }
 }
@@ -136,16 +140,109 @@ body.home .home-proof { padding: 0 0 24px; }
 .stat + .stat { border-left: 1px solid var(--border); }
 .stat strong { display: block; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #2563eb, #6d5dfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat span { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.88rem; }
-.marquee { margin-top: 40px; }
-.marquee-label { margin: 0 0 14px; text-align: center; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-.marquee-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.marquee-track { --gap: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px var(--gap); margin: 0; padding: 6px 0; list-style: none; }
-.marquee.is-ready .marquee-track { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: marquee 45s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }   /* one set + half a gap: loops without a jump */
-.marquee-track li { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-weight: 600; white-space: nowrap; filter: grayscale(1); opacity: 0.65; transition: filter 0.3s ease, opacity 0.3s ease, color 0.3s ease; }
-.marquee-track li:hover { filter: none; opacity: 1; color: var(--text); }
-.marquee-track img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; }
+.stat-note { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.74rem; opacity: 0.75; }
+/* Where I've worked (Web Designer, 4 Dec 2026, user: "more modern, dynamic, moving, concise"): one slim band.
+   Left: the 2 Analyst internships as pill links to their pages, each with a slowly turning gradient border
+   (a square conic gradient rotated with transform only). Right: the 6 hands-on companies in an endless strip
+   (home.js copies the list once and adds .is-ready; paused on hover, off screen by motion.js, still with reduced motion). */
+.employers { margin-top: 40px; }
+.emp-label { margin: 0 0 16px; text-align: center; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.emp-band { display: flex; align-items: stretch; border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(16, 24, 40, 0.06); overflow: hidden; }
+.emp-group { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 12px 18px; }
+.emp-title { flex-shrink: 0; max-width: 96px; margin: 0; color: var(--text-muted); font-size: 0.68rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; }
+.emp-logos { display: flex; margin: 0; padding: 0; list-style: none; }
+.emp-logos img { flex-shrink: 0; object-fit: contain; }
+/* Analyst side */
+.emp-analyst { flex-shrink: 0; background: linear-gradient(120deg, #eef3ff, #f5f2ff); }
+.emp-analyst .emp-title { color: var(--accent); }
+.emp-analyst .emp-logos { gap: 10px; }
+.emp-analyst a { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; overflow: hidden; color: var(--text); font-size: 1rem; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.emp-analyst a::before { content: ""; position: absolute; z-index: -2; top: 50%; left: 50%; width: 220%; aspect-ratio: 1; background: conic-gradient(#2563eb, #6d5dfc, #22d3ee, #2563eb); transform: translate(-50%, -50%); animation: emp-spin 5s linear infinite; }
+.emp-analyst li:nth-child(2) a::before { animation-delay: -2.5s; }
+.emp-analyst a::after { content: ""; position: absolute; z-index: -1; inset: 2px; border-radius: inherit; background: #fff; }
+.emp-analyst a:hover, .emp-analyst a:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.24); }
+.emp-analyst img { width: 40px; height: 40px; border-radius: 50%; background: #fff; transition: transform 0.3s ease; }
+.emp-analyst a:hover img { transform: rotate(-8deg) scale(1.08); }
+@keyframes emp-spin { to { transform: translate(-50%, -50%) rotate(1turn); } }
+/* Hands-on side: endless strip */
+.emp-hands { flex: 1; border-left: 1px solid var(--border); }
+.emp-marquee { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.emp-track { --gap: 32px; flex-wrap: wrap; gap: 10px var(--gap); padding: 4px 0; }
+.emp-marquee.is-ready .emp-track { flex-wrap: nowrap; width: max-content; animation: emp-scroll 30s linear infinite; }
+.emp-marquee:hover .emp-track { animation-play-state: paused; }
+@keyframes emp-scroll { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }   /* one set + half a gap: no jump */
+.emp-track li { display: flex; align-items: center; gap: 9px; color: var(--text-muted); font-size: 0.92rem; font-weight: 600; white-space: nowrap; transition: color 0.25s ease; }
+.emp-track li:hover { color: var(--text); }
+.emp-track img { width: 30px; height: 30px; border-radius: 8px; transition: transform 0.25s ease; }
+.emp-track li:hover img { transform: scale(1.15); }
+/* the 2 pills pop in once the band is shown (home.js sets --j) */
+.h-reveal-on .emp-analyst.in li { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms + var(--j, 0) * 90ms); }
+@media (max-width: 720px) {
+  .employers { margin-top: 30px; }
+  .emp-band { flex-direction: column; border-radius: 18px; }
+  .emp-group { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; }
+  .emp-title { max-width: none; }
+  .emp-analyst .emp-logos > li { flex: 1; }
+  .emp-analyst a { justify-content: center; padding-right: 14px; font-size: 0.95rem; }
+  .emp-analyst img { width: 34px; height: 34px; }
+  .emp-hands { border-left: none; border-top: 1px solid var(--border); }
+  .emp-track { --gap: 24px; }
+  .emp-marquee.is-ready .emp-track { animation-duration: 22s; }
+  .emp-track li { font-size: 0.85rem; }
+  .emp-track img { width: 26px; height: 26px; }
+}
+
+/* --- My story (Web Designer, 4 Dec 2026): intro line, then a timeline like the old hero path (Before → Now → Next).
+   The gradient line draws itself (scaleX, transform only) once .mystory gets .in (home.js), then the 3 stops rise one after
+   the other (OSLO, Glovo, Next: solid line for the past, dashed for the future); the Next dot sends a soft ring (pseudo-element, transform + opacity). Vertical line on phones. */
+.mystory { margin: 24px 0 64px; }
+.mystory-lead { max-width: 720px; margin: 14px 0 30px; font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+.mystory-mark { background: linear-gradient(transparent 62%, #dbe3ff 62%); padding: 0 2px; }
+.mystory-line { --pad: 22px; --gap: 40px; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: var(--pad) 0 0; list-style: none; }
+.mystory-line::before, .mystory-line::after { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 2px; border-radius: 2px; }
+/* the future part is dashed (fades out at the end); the solid gradient stops on the "Next" dot */
+.mystory-line::before { background: repeating-linear-gradient(90deg, #a5b4fc 0 6px, transparent 6px 12px); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.mystory-line::after { right: calc((100% - 2 * var(--gap)) / 3); background: linear-gradient(90deg, #2563eb, #6d5dfc 70%, #22d3ee); transform-origin: left; }
+.h-reveal-on .mystory:not(.in) .mystory-line::after { transform: scaleX(0); }
+.h-reveal-on .mystory.in .mystory-line::after { animation: fill-line 1.1s 0.35s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.mystory-stop { position: relative; }
+.mystory-dot { position: absolute; top: calc(-1 * var(--pad) - 1px); left: 0; z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--accent); }
+.mystory-stop:nth-child(2) .mystory-dot { box-shadow: inset 0 0 0 3px #6d5dfc; }
+/* "Next": filled dot that sends a soft ring (transform + opacity) */
+.mystory-next .mystory-dot { background: #22d3ee; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #a5f3fc; }
+.mystory-next .mystory-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22d3ee; opacity: 0; animation: mystory-ring 2.4s 1.8s ease-out infinite; }
+@keyframes mystory-ring { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(3); opacity: 0; } }
+.mystory-when { margin: 0 0 10px; color: var(--accent); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mystory-when span { color: var(--text-muted); font-weight: 600; }
+.mystory-co { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--text); font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.mystory-co img { width: 32px; height: 32px; border-radius: 9px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--border); transition: transform 0.3s ease; }
+.mystory-co::after { content: "→"; color: var(--accent); font-size: 0.95rem; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease; }
+.mystory-co:hover img { transform: rotate(-8deg) scale(1.08); }
+.mystory-co:hover::after, .mystory-co:focus-visible::after { opacity: 1; transform: none; }
+.mystory-text { margin: 0; color: var(--text-muted); line-height: 1.65; }
+.mystory-text b { color: var(--text); font-weight: 600; }
+.h-reveal-on .mystory.in .mystory-stop { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: 0.45s; }
+.h-reveal-on .mystory.in .mystory-stop:nth-child(2) { animation-delay: 0.8s; }
+.h-reveal-on .mystory.in .mystory-next { animation-delay: 1.15s; }
+.mystory-icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px; color: #fff; background: linear-gradient(135deg, #6d5dfc, #22d3ee); transition: transform 0.3s ease; }
+.mystory-co:hover .mystory-icon { transform: rotate(-8deg) scale(1.08); }
+.mystory-next .mystory-co { font-size: 1.05rem; }
+.mystory-next .mystory-when { color: #0891b2; }
+@media (max-width: 720px) {
+  .mystory { margin-bottom: 48px; }
+  .mystory-lead { margin-bottom: 22px; }
+  .mystory-line { --gap: 26px; grid-template-columns: minmax(0, 1fr); padding: 0 0 0 26px; }
+  .mystory-line::before, .mystory-line::after { top: 6px; bottom: 0; left: 5px; right: auto; width: 2px; height: auto; }
+  .mystory-line::before { background: repeating-linear-gradient(180deg, #a5b4fc 0 6px, transparent 6px 12px); -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent); }
+  /* solid part = one segment per internship, from its dot to the next dot (no height to guess) */
+  .mystory-line::after { display: none; }
+  .mystory-stop:not(.mystory-next)::before { content: ""; position: absolute; top: 8px; bottom: calc(-1 * var(--gap) - 8px); left: -21px; width: 2px; background: linear-gradient(180deg, #2563eb, #6d5dfc); transform-origin: top; }
+  .mystory-stop:nth-child(2)::before { background: linear-gradient(180deg, #6d5dfc, #22d3ee); }
+  .h-reveal-on .mystory:not(.in) .mystory-stop::before { transform: scaleY(0); }
+  .h-reveal-on .mystory.in .mystory-stop::before { animation: fill-line-v 0.5s 0.75s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .h-reveal-on .mystory.in .mystory-stop:nth-child(2)::before { animation-delay: 1.1s; }
+  .mystory-dot { top: 2px; left: -26px; }
+}
 
 /* --- Sections appear as you scroll (script.js adds .h-reveal-on to <html>, .h-reveal and .in) --- */
 .h-reveal-on .h-reveal:not(.in) { opacity: 0; }
@@ -177,12 +274,6 @@ body.home .home-proof { padding: 0 0 24px; }
   .stat + .stat { border-left: none; }
   .stat:nth-child(even) { border-left: 1px solid var(--border); }
   .stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
-  .marquee { margin-top: 28px; }
-  .marquee-track { --gap: 32px; }
-  .marquee.is-ready .marquee-track { animation-duration: 32s; }
-  .marquee-track li { gap: 8px; font-size: 0.85rem; }
-  .marquee-track img { width: 30px; height: 30px; }
-  .marquee:not(.is-ready) .marquee-track { gap: 10px 22px; }
 }
 @media (max-height: 640px) { .scroll-cue { display: none; } }
 
@@ -191,7 +282,15 @@ body.home .home-proof { padding: 0 0 24px; }
   .hero-bg .blob, .hero-live .headline, .photo-ring::before, .float-chip, .pulse, .j-now .j-dot, .scroll-cue .mouse::after,
   .hero-live .hero-text > *, .j-step, .journey::after, .hero-visual, .scroll-cue { animation: none; }
   .hero-bg, .hero-visual { transform: none; }
-  .j-card, .marquee-track li { transition: none; }
+  .j-card, .emp-analyst a, .emp-analyst img, .emp-track img { transition: none; }
+  .emp-analyst a:hover, .emp-analyst a:hover img, .emp-track li:hover img { transform: none; }
+  .emp-analyst a::before, .h-reveal-on .emp-analyst.in li { animation: none; }
+  .h-reveal-on .mystory.in .mystory-line::after, .h-reveal-on .mystory.in .mystory-stop, .mystory-dot::after { animation: none; }
+  .mystory-icon { transition: none; }
+  .h-reveal-on .mystory:not(.in) .mystory-line::after { transform: none; }
+  .h-reveal-on .mystory:not(.in) .mystory-stop::before { transform: none; }
+  .h-reveal-on .mystory.in .mystory-stop::before { animation: none; }
+  .mystory-co img, .mystory-co::after { transition: none; }
 }
 
 /* --- About me, "Me in 5 words" as 5 rows in a zigzag (4 Nov 2026, user): drawing on the left and text on the
@@ -239,6 +338,7 @@ body.home .about-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.3rem); letter-spaci
 /* --- Toolbox = data pipeline (5 Nov 2026, user chose option A): 3 numbered stages on a pipe with dots flowing through it,
    each stage with its tools (coloured mark, name, what for). Vertical on tablets and phones. --- */
 .toolbox { margin-top: 24px; }
+/* My story: block added by the general agent on 4 Dec 2026; its look is in "My story" above (Web Designer) */
 .tb-head { margin-bottom: 28px; }
 .tb-sub { margin: 8px 0 0; color: var(--text-muted); }
 .pl-stages { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }

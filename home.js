@@ -42,16 +42,16 @@
     });
     hero.addEventListener("pointerleave", () => { hero.style.setProperty("--px", 0); hero.style.setProperty("--py", 0); });
   }
-  // 3. Logo strip: a second copy of the logos follows the first, so the strip loops without a gap
-  const marquee = document.querySelector(".marquee");
-  if (marquee && !reduce) {
-    const track = marquee.querySelector(".marquee-track");
+  // 3. Hands-on companies strip: a second copy of the logos follows the first, so the strip loops without a gap
+  const strip = document.querySelector(".emp-marquee");
+  if (strip && !reduce) {
+    const track = strip.querySelector(".emp-track");
     [...track.children].forEach((li) => {
       const copy = li.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
       track.append(copy);
     });
-    marquee.classList.add("is-ready");
+    strip.classList.add("is-ready");
   }
 
   const canObserve = "IntersectionObserver" in window;
@@ -75,13 +75,15 @@
 
   // 5. Sections appear as you scroll, one after the other within each group
   if (!reduce && canObserve) {
-    const groups = [".home-proof .stat", ".marquee", "#about .section-head", ".tb-head", ".pl-stages", ".words-title", ".hobby"];
+    const groups = [".home-proof .stat", ".emp-label, .emp-group", "#about .section-head", ".mystory", ".tb-head", ".pl-stages", ".words-title", ".hobby"];
     const items = [];
     groups.forEach((selector) => document.querySelectorAll(selector).forEach((el, i) => {
       el.classList.add("h-reveal");
       el.style.setProperty("--i", i);
       items.push(el);
     }));
+    // company tiles: one after the other inside their card (CSS uses --j)
+    document.querySelectorAll(".emp-analyst .emp-logos").forEach((list) => [...list.children].forEach((li, j) => li.style.setProperty("--j", j)));
     document.documentElement.classList.add("h-reveal-on");
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
       // also shows what is already above the screen (page reloaded halfway down)

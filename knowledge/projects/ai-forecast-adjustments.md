@@ -7,9 +7,9 @@ experience: Forecasting Analyst Intern, Global Operations / Supply Ops, Glovo (M
 category: Automation
 on_site: true
 page: project-ai-forecast-adjustments.html
-tools: [LLMs (Gemini, Claude), AI agents (OpenCode), Prompt engineering, BigQuery (SQL), GitHub]
+tools: [LLMs (Gemini, Claude), AI agents (OpenCode), Prompt engineering, BigQuery (SQL), Python, GitHub]
 sources: [projects/AI Skills for forecast adjsutments/Content.docx (written by Rémi, 30 Oct 2026; local only), projects/AI Skills for forecast adjsutments/Example.xlsx (the old Google Sheet, random values; local only), docs/CV website.md (Glovo summary), linkedin-glovo-description.md]
-updated: 2026-10-30
+updated: 2026-12-06
 ---
 
 # AI automation skills for forecast adjustments (Glovo)
@@ -31,6 +31,7 @@ An AI skill shared with the forecasting team, hosted on GitHub (folders for Open
 - The forecaster pastes the adjustment sentences already written for the local teams, e.g. "Increase UTR by 0.2 for Mon to Thu for LVI" or "Decrease UTR by 10% for weekends".
 - The AI has access to the BigQuery table and a query to get the current values (current UTR); the query result comes as JSON to avoid hallucinations.
 - It is also given JSON code to do the calculation (Rémi, 31 Oct 2026). It calculates the new value (current UTR + / − / × / ÷ depending on the request) and writes each parameter in a file: zone, days, hours, new UTR.
+- Rémi used Python for the JSON file used by the AI agent (Rémi, 6 Dec 2026).
 - A file of rules and examples gives the exact format the forecasting tool expects.
 - For a big change, the AI asks for validation; when a request is unclear, it asks for details.
 - At the end, the export with all the adjustments is ready as a final CSV: download it and export it into the forecasting tool.
