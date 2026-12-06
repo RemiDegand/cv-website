@@ -125,6 +125,13 @@
     items.forEach((item) => {
       const card = item.querySelector(".xp-card");
       if (!card) return;
+      // Cards that open their own page are covered by their link (.xp-link::after), so :hover never reaches the
+      // achievements: find the one under the mouse here and give it .is-hover (same slide as on the other cards; 6 Dec 2026, user)
+      const figs = card.querySelector(".xp-link") ? [...card.querySelectorAll(".figures li")] : [];
+      const hoverFig = (x, y) => figs.forEach((li) => {
+        const r = li.getBoundingClientRect();
+        li.classList.toggle("is-hover", x >= r.left && x <= r.right + 4 && y >= r.top && y <= r.bottom);
+      });
       let frame = 0;
       card.addEventListener("pointermove", (e) => {
         cancelAnimationFrame(frame);
@@ -135,12 +142,14 @@
           card.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
           card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
           card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+          hoverFig(e.clientX, e.clientY);
         });
       });
       card.addEventListener("pointerleave", () => {
         cancelAnimationFrame(frame);
         card.style.setProperty("--rx", "0deg");
         card.style.setProperty("--ry", "0deg");
+        figs.forEach((li) => li.classList.remove("is-hover"));
       });
     });
   }

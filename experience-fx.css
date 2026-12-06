@@ -41,7 +41,8 @@
 .xfx .xp-card:hover::before { opacity: 1; }
 .xfx .xp-item.is-active:not(.xp-next) .xp-card { border-color: color-mix(in srgb, var(--brand, var(--accent)) 55%, var(--border)); box-shadow: 0 4px 8px rgba(16, 24, 40, 0.05), 0 18px 40px color-mix(in srgb, var(--brand, var(--accent)) 20%, transparent); }
 .xfx .xp-card .figures li { transition: transform 0.25s ease; }
-.xfx .xp-card:hover .figures li:hover { transform: translateX(4px); }
+.xfx .xp-card:hover .figures li:hover, .xfx .xp-card .figures li.is-hover { transform: translateX(4px); }   /* .is-hover: cards covered by their link (experience-fx.js) */
+.xp-card:has(.xp-link) .figures li { pointer-events: none; }   /* a slid achievement would sit above the card link and swallow the click: clicks go through to the link */
 
 /* --- Entrance: each experience appears when it comes into view (.in, set by JS) --- */
 .xfx .xp-item:not(.in) > * { opacity: 0; }
