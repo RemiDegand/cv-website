@@ -147,3 +147,18 @@
   .xp-more .xp-more-arrow::before, .xp-more .xp-more-arrow::after { display: none; }
   .xp-more:is(:hover, :focus-visible) .xp-more-arrow { transform: none; }
 }
+
+/* Round arrow on the 4 cards that open their own page (Web Designer, 6 Dec 2026, user: show visitors these cards can be clicked).
+   Same as the arrow of the project cards (.proj-go in projects-fx.css, user: "do the same as for projects, top right corner"):
+   36px grey circle in the top right corner; on hover of the card it fills with the company colour (--brand of .xp-item) and
+   turns to point up-right. History the same day: a "View details →" pill (own row, bottom border, bottom right corner), then a
+   small blue circle bottom right. Always shown (phones have no hover). No text, so nothing to translate. Not in .xfx: works without JS. */
+.card.xp-card:has(.xp-open) { position: relative; }
+.xp-card .xp-open { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-soft); color: var(--text-muted); pointer-events: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.xp-card .xp-open svg { width: 18px; height: 18px; }
+.xp-card:is(:hover, :focus-within) .xp-open { background: var(--brand, var(--accent)); color: #fff; transform: rotate(-45deg) scale(1.08); }
+.xp-item[style*="#FED42A"] .xp-card:is(:hover, :focus-within) .xp-open { color: var(--text); }   /* yellow (Glovo) needs dark text on it */
+@media (max-width: 720px) { .xp-card:has(.xp-open) .card-title { padding-right: 44px; } }   /* one column on phones: the title runs under the arrow */
+@media (prefers-reduced-motion: reduce) { .xp-card .xp-open { transition: none; } .xp-card:is(:hover, :focus-within) .xp-open { transform: none; } }

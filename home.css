@@ -65,6 +65,7 @@ body.home .hero-live { position: relative; overflow: hidden; isolation: isolate;
 .letter-hi { margin-bottom: 16px !important; font: 700 1.55rem/1.2 "Kalam", cursive; color: var(--accent); text-wrap: balance; }   /* big greeting again (3 Dec 2026, user's screenshot) */   /* same size as "Enjoy your visit!" (handwriting reads like the letter text at this size), in blue (user, 3 Dec 2026); balance: a wrapped greeting never leaves one word alone */
 .letter-body { font-size: 0.98rem; line-height: 28px; color: var(--text); text-align: justify; }   /* 28px = the ruled lines. 6 Dec 2026 (general agent, user): 3 paragraphs, justified (a first-line indent was tried and refused; a gap would break the ruled lines and make the note taller), letter 620px wide (was 560px) so it takes fewer lines (text-wrap: pretty removed: with justify it left wide gaps between words) */
 .letter-body, .letter-bye { background: repeating-linear-gradient(180deg, transparent 0 27px, #eef1f8 27px 28px); }   /* one rule under each line of text */
+.letter-body { text-wrap: pretty; }   /* no word alone on the last line of a paragraph ("role." was, Web Designer, 6 Dec 2026) */
 .letter-body + .letter-body { margin-top: 10px; }   /* space between paragraphs, smaller than the 16px under the greeting (user, 6 Dec 2026) */
 .letter-bye { margin-top: 10px !important; font: 700 1.15rem/28px "Kalam", cursive; color: var(--text); }
 .letter-sign { margin: -6px 6px 0 0 !important; text-align: right; font: 2rem/1 "Patrick Hand", cursive; color: var(--accent); transform: rotate(-4deg); }
@@ -119,8 +120,8 @@ body.home .hero-live .photo-ring .hero-photo { position: relative; display: bloc
 .float-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 26px rgba(16, 24, 40, 0.1); color: var(--text); font-size: 0.82rem; font-weight: 600; white-space: nowrap; animation: float 6s ease-in-out infinite; }
 .float-chip svg { color: var(--accent); }
 .chip-status { bottom: 4px; left: 50%; translate: -50% 0; animation-delay: -2s; }
-.chip-a { top: 34px; left: -18px; animation-delay: -1s; }
-.chip-b { top: 92px; right: -26px; animation-delay: -3.5s; }
+.chip-a { top: 40px; left: 2px; animation-delay: -1s; }   /* closer to the photo (user, 6 Dec 2026; was top 34px, left -18px) */
+.chip-b { top: 96px; right: -8px; animation-delay: -3.5s; }   /* closer to the photo (user, 6 Dec 2026; was top 92px, right -26px) */
 .chip-c { bottom: 86px; left: -34px; animation-delay: -4.5s; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: ping-green 2s infinite; }
@@ -247,6 +248,13 @@ body.home .home-proof { padding: 0 0 24px; }
 /* --- Sections appear as you scroll (script.js adds .h-reveal-on to <html>, .h-reveal and .in) --- */
 .h-reveal-on .h-reveal:not(.in) { opacity: 0; }
 .h-reveal-on .h-reveal.in { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+
+/* --- Small laptops (Web Designer, 6 Dec 2026): with the 620px letter, the SQL bubble went past the screen edge at 1024px --- */
+@media (max-width: 1120px) and (min-width: 961px) {
+  .hero-visual { width: 320px; height: 320px; }
+  .photo-ring { width: 236px; height: 236px; }
+  .chip-a { left: 10px; } .chip-b { right: 4px; } .chip-c { left: -14px; }
+}
 
 /* --- Tablet and phone --- */
 @media (max-width: 960px) {
