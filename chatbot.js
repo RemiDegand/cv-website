@@ -10,9 +10,9 @@
   const t = window.t || ((s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m) : s));   // French version: i18n.js (9 Nov 2026)
   const NAME = "Ada";          // the assistant's name: change it here only
   // Welcome animation (Ada falls in the middle of the screen, then flies to the bubble), first page of a visit only.
-  // Switched OFF on 3 Dec 2026 (user: "remove this animation, save it to apply again if I change my mind").
-  // To bring it back: set true. All its code stays below (welcome()) and its styles in chatbot.css (.cva-intro…).
-  const WELCOME = false;
+  // Switched OFF on 3 Dec 2026 (user: "remove this animation, save it to apply again if I change my mind"), back ON on 6 Dec 2026 (user).
+  // To switch it off: set false. Its code is below (welcome()) and its styles in chatbot.css (.cva-intro…).
+  const WELCOME = true;
   const ENDPOINT = "/api/ask"; // Gemini back end (functions/index.js, Hosting rewrite in firebase.json; 9 Nov 2026). null = preview answers only
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const store = {
