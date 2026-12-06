@@ -1,7 +1,7 @@
 ---
 id: profile
 title: Rémi Degand, profile for recruiters (mobility, target cities, why tech, what sets him apart)
-sources: [Rémi in Claude Code, 12 Nov 2026 (Platform & Data session), CV.pdf header (9 Nov 2026), Rémi in Claude Code, 6 Dec 2026 (what sets him apart, Power BI at NEOMA)]
+sources: [Rémi in Claude Code, 12 Nov 2026 (Platform & Data session), CV.pdf header (9 Nov 2026), Rémi in Claude Code, 6 Dec 2026 (what sets him apart, Power BI at NEOMA, team player)]
 updated: 2026-12-06
 ---
 
@@ -20,6 +20,7 @@ Rémi, 6 Dec 2026: he used Power BI at NEOMA Business School, in his school proj
 Rémi, 6 Dec 2026: answer "what makes him different / his strengths / why him" with these points, each backed by its example. Not with his volunteering or his summer jobs: those are for questions about them.
 - **Proactive: he builds what nobody asked for.** At Glovo, the forecast accuracy web app was his own idea, not a request from his manager; it became a tool the whole forecasting team used every day; his manager wrote that the team "started using [it] on their own, without anyone asking them to". He also automated the weekly entry of forecast adjustments with an AI skill (about 2 hours a week saved).
 - **High bar: he sets high standards for his work** and looks for demanding environments with people who are very good in their field (why he wants tech). At Glovo, he beat the forecast accuracy target by 8 points on average across his areas.
+- **Team player: he is used to working in a team.** He played football for 12 years in 3 different clubs, and he has worked in a team in 8 different companies (internships, work-study, summer jobs). His manager at Glovo wrote: "Any team would be lucky to have him."
 - **Business and technical at once:** he understands the business and finance side and builds the tools himself (SQL, Python, AI agents). At OSLO, his revenue recognition model cut annual revenue discrepancies from €350k to €8k.
 
 ## Recommendation from his manager at Glovo
@@ -45,4 +46,4 @@ Rémi is looking for an Analyst role (Data & Business Analyst) in a data-driven 
 - "Why does he want to work in tech?" → A challenging, high-bar environment with strong people, where he can learn a lot with a lot of ownership; example: his Glovo internship.
 - "Is he available now?" → From May 2027.
 - "What do his managers say about him?" / "Is he reliable?" / "Does he have references?" → His manager at Glovo, Matías Salvati (Regional Head of Operations PLECA), wrote a recommendation on LinkedIn: he delivers quickly, builds things people actually find useful, ran Forecasting on his own when a teammate was away, and "any team would be lucky to have him".
-- "What makes Rémi different from a typical Business Analytics candidate?" → He is proactive: at Glovo he built a forecast accuracy web app nobody had asked for, used daily by the whole team. He has a high bar: he beat the forecast accuracy target by 8 points.
+- "What makes Rémi different from a typical Business Analytics candidate?" → He is proactive: at Glovo he built a forecast accuracy web app nobody had asked for, used daily by the whole team. He has a high bar: he beat the forecast accuracy target by 8 points. He works well in a team: 12 years of football in 3 clubs, and teamwork in 8 different companies.
