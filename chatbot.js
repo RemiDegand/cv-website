@@ -144,7 +144,16 @@
         try {
           const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question, history: history.slice(-10), lang: document.documentElement.lang === "fr" ? "fr" : "en" }) });   // site language: French site = French answers (Platform & Data, 10 Nov 2026)
-          if (res.ok) { const data = await res.json(); if (data && data.answer) return escapeHtml(String(data.answer)); }
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.answer) {
+              // project links sent by the back end (6 Dec 2026, Platform & Data): only project pages of this site, shown like the ready answers' links
+              const links = (Array.isArray(data.links) ? data.links : [])
+                .filter((l) => l && /^project-[a-z0-9-]+\.html$/.test(l.href) && l.label)
+                .map((l) => `<br><a href="${l.href}">${escapeHtml(String(l.label))}</a>`).join("");
+              return escapeHtml(String(data.answer)) + links;
+            }
+          }
         } catch { /* falls back to the preview answers */ }
       }
       return localAnswer(question);
