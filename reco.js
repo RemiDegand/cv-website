@@ -19,4 +19,18 @@
   dialog.querySelector(".reco-close").addEventListener("click", close);
   dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });   // a click on the dark backdrop
   dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });      // Escape, with the same fade
+
+  // Opened from a link: experience-glovo.html#recommendation (Ada's "Read his manager's recommendation →";
+  // Platform & Data, 6 Dec 2026, logic only). Also when the visitor is already on this page (hashchange).
+  // The #recommendation is taken off the address on close, so the same link opens the letter again.
+  const fromLink = () => {
+    if (location.hash !== "#recommendation" || dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector(".reco-card").scrollTop = 0;
+  };
+  dialog.addEventListener("close", () => {
+    if (location.hash === "#recommendation") history.replaceState(null, "", location.pathname + location.search);
+  });
+  window.addEventListener("hashchange", fromLink);
+  fromLink();
 })();
