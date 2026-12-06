@@ -236,7 +236,6 @@
  "<strong>The result:</strong> each row is one order and each column one field, so the reporting tool loads the table as it is.": "<strong>Le résultat :</strong> chaque ligne est une commande et chaque colonne un champ, si bien que l’outil de reporting charge le tableau tel quel.",
  "<strong>The result:</strong> no tool could read the file as one dataset, so no reliable statistics could be produced.": "<strong>Le résultat :</strong> aucun outil ne pouvait lire le fichier comme un seul jeu de données, donc impossible de produire des statistiques fiables.",
  "<strong>Time-consuming:</strong> the process did not suit regular use.": "<strong>Chronophage :</strong> impossible de s’en servir régulièrement.",
- "<strong>Top 30 worldwide</strong> · MiM, Financial Times": "<strong>Top 30 mondial</strong> · MiM, Financial Times",
  "<strong>Understood the need</strong> with the employees behind the request, to define their problem clearly.": "<strong>Analyse du besoin</strong> avec les collaborateurs à l’origine de la demande, pour bien cerner leur problème.",
  "<strong>Win new clients</strong> among independent retailers, mainly bakeries, and <strong>build their loyalty</strong>.": "<strong>Conquérir de nouveaux clients</strong> parmi les commerçants indépendants, surtout des boulangeries, et <strong>les fidéliser</strong>.",
  "<strong>Wishes fulfilled</strong> for young patients, e.g. a trip to Disneyland": "<strong>Rêves exaucés</strong> pour de jeunes patients, comme un séjour à Disneyland",
@@ -1631,5 +1630,6 @@
  "I'm available from May 2027 for a final internship, a VIE or a first full‑time role.": "Je suis disponible à partir de mai 2027 pour un stage de fin d’études, un VIE ou un premier CDI.",
  "I'll let you discover my experiences.": "Je vous laisse découvrir mes expériences.",
  "<strong>86 supplier invoices</strong> processed.": "<strong>86 factures fournisseurs</strong> traitées.",
- "<strong>86</strong> supplier invoices processed": "<strong>86</strong> factures fournisseurs traitées"
+ "<strong>86</strong> supplier invoices processed": "<strong>86</strong> factures fournisseurs traitées",
+ "<strong>Top 37 worldwide</strong> · MiM, Financial Times": "<strong>Top 37 mondial</strong> · MiM, Financial Times"
 }

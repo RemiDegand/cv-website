@@ -4,7 +4,7 @@ Object.assign((window.I18N_FR = window.I18N_FR || {}), {
  "10th grade": "Seconde",
  "11th grade": "Première",
  "12th grade": "Terminale",
- "<strong>Top 30 worldwide</strong> · MiM, Financial Times": "<strong>Top 30 mondial</strong> · MiM, Financial Times",
+ "<strong>Top 37 worldwide</strong> · MiM, Financial Times": "<strong>Top 37 mondial</strong> · MiM, Financial Times",
  "Bachelor's Degree in Business, Marketing &amp; Financial Management · French Track": "Bachelor Commerce, Marketing et Gestion financière · parcours francophone",
  "Bachelor's degree": "Bachelor",
  "Business Developer Intern": "Business Developer (stage)",
