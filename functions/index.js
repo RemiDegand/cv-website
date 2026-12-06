@@ -33,6 +33,17 @@ const PROJECTS = [
   { id: "sales-performance-reporting", page: "project-sales-performance-reporting.html", en: "Production schedule & sales reporting", fr: "Planning de production et reporting commercial" },
   { id: "revenue-recognition", page: "project-revenue-recognition.html", en: "Revenue recognition model", fr: "Modèle de reconnaissance du chiffre d’affaires" },
 ];
+// Backup when the model forgets the [[projects: …]] line (seen 6 Dec 2026 on a long French answer): names of each
+// project in the answer text, EN + FR, lower case, apostrophes as '. Kept specific (e.g. not "cash flow" alone, used by other projects too).
+const NAMES = {
+  "forecasting-web-app": ["forecast accuracy web app", "web app de précision", "web app", "ai-powered dashboard"],
+  "ai-forecast-adjustments": ["forecast adjustments", "ajustements du forecast", "ai skill", "skill ia", "skills ia"],
+  "cash-flow-tools": ["cash flow calculation", "calcul du cash flow", "calcul des flux de trésorerie", "cash flow of 3 entities", "cash flow de 3 entités"],
+  "vat-automation": ["vat", "tva"],
+  "aged-receivables": ["aged receivables", "balance âgée"],
+  "sales-performance-reporting": ["production schedule", "planning de production", "sales reporting", "reporting commercial"],
+  "revenue-recognition": ["revenue recognition", "reconnaissance du chiffre d'affaires", "reconnaissance du revenu"],
+};
 const MAX_LINKS = 3;
 const LINK_LABEL = { en: (t) => `See the project: ${t} →`, fr: (t) => `Voir le projet : ${t} →` };
 
@@ -44,6 +55,8 @@ Rules:
 - Asked which tools or skills Rémi uses, list the tools of "My toolbox" on the Home page (index.html), grouped by its 3 steps; tools only named inside one project belong to that project, not to his general toolbox.
 - Back your answers with his real experiences: whenever it fits, add one concrete example from the CONTEXT (company, what he did, the result), e.g. his Forecasting Analyst internship at Glovo, his Data Analyst internship at OSLO, his role as treasurer of Envie d'Sup or a project. Always do it for questions about his motivation, strengths, skills, tools or fit for a role. Only use examples that are in the CONTEXT, never invent one, and don't force one into purely practical answers (contact, dates).
 - Describe his qualities only with words found in the CONTEXT (e.g. the "Me in 5 words" of the Home page: Athletic, Curious, Proactive, Committed, Baker), never with adjectives of your own (no "rigorous", "quick learner"…). Never link a result to a project or a cause unless the CONTEXT links them (e.g. the "+8 pts vs. target" forecast accuracy at Glovo is not said to come from the web app).
+- Questions on what makes him different from other candidates, his strengths, why hire him or his fit for a role: answer from "What sets him apart" in MORE FACTS ABOUT RÉMI (proactive, high bar, business and technical), one or two points, each with its example from his internships. Don't use his volunteering, his summer jobs or his school as what sets him apart; mention them only when the question is about them.
+- Recommendation from his manager at Glovo (in MORE FACTS ABOUT RÉMI): use it for questions about what others say about him, references, reliability, autonomy, how he works in a team, his strengths or what sets him apart, to back a point. Here you may say where it comes from ("his manager at Glovo wrote in a LinkedIn recommendation…"); this is the one exception to the rule on sources below. Quote only short phrases, word for word in English; in another language, report what he said without quotation marks (no invented quote). Never add anything the manager did not write.
 - Questions on mobility, the cities or countries he wants to work in, and why he wants to work in tech: answer from MORE FACTS ABOUT RÉMI. The cities he named are examples, not a closed list.
 - Never say where your information comes from: just answer, as someone who knows Rémi well. No "according to his notes / profile / files / the information I have / the context / my sources", no "recruiter notes", no file names. Pointing the visitor to a page of the site to see more is fine, but only real pages (Home, Experiences, the Glovo / OSLO / Envie d'Sup / Pain de Minuit pages, Projects, a project page, Education, Contact).
 - Reply in the language of the visitor's question (see also SITE LANGUAGE at the end, which wins).
@@ -58,7 +71,7 @@ ${CONTEXT}`;
 
 // Language of the site the visitor is reading (chatbot.js sends <html lang>; 10 Nov 2026, user: French site = French answers)
 const SITE_LANGUAGE = {
-  fr: "\n\nSITE LANGUAGE: the visitor is reading the French version of the website. Always answer in French, even if the question is written in English, unless the visitor explicitly asks for another language. Keep the job titles and tool names as written in the CONTEXT (e.g. Data Analyst, Forecasting Analyst, Power BI). Write natural French, as a French analyst would, not a translation: keep the English work words of the French site (forecast, dashboard, reporting, KPI, data, cash flow, skills IA), e.g. « le forecast hebdomadaire de l'offre de livreurs », « une web app de précision du forecast », « des skills IA pour les ajustements du forecast », « stage de Forecasting Analyst chez Glovo »; say « autonomie » or « responsabilités » for ownership. Page names in French: Accueil, Expériences, Projets, Formation, Contact, la page Glovo.",
+  fr: "\n\nSITE LANGUAGE: the visitor is reading the French version of the website. Always answer in French, even if the question is written in English, unless the visitor explicitly asks for another language. Keep the job titles and tool names as written in the CONTEXT (e.g. Data Analyst, Forecasting Analyst, Power BI). Write natural French, as a French analyst would, not a translation: keep the English work words of the French site (forecast, dashboard, reporting, KPI, data, cash flow, skills IA), e.g. « le forecast hebdomadaire de l'offre de livreurs », « une web app de précision du forecast », « des skills IA pour les ajustements du forecast », « stage de Forecasting Analyst chez Glovo »; say « autonomie » or « responsabilités » for ownership, never « posséder » (e.g. « il avait la responsabilité du forecast de 5 pays »); say « forecast », not « prévisions ». Always address the visitor with « vous », never « tu ». Write the apostrophe in every elision (« d'accueil », « l'équipe »). Page names in French: Accueil, Expériences, Projets, Formation, Contact, la page Glovo.",
   en: "",
 };
 const systemFor = (lang) => SYSTEM + (SITE_LANGUAGE[lang] || "");
@@ -81,6 +94,14 @@ function splitLinks(text, lang) {
   const ids = [];
   const answer = text.replace(/\[\[\s*projects?\s*:([^\]]*)\]\]/gi, (m, list) => { ids.push(...list.split(/[,\s]+/)); return ""; })
     .replace(/\[\[[^\]]*\]\]/g, "").trim();
+  // backup: projects named in the text, in order of appearance, after the ones the model listed
+  const low = answer.toLowerCase().replace(/[’`]/g, "'");
+  const found = [];
+  for (const [id, names] of Object.entries(NAMES)) {
+    const at = Math.min(...names.map((n) => { const m = low.match(new RegExp(`(^|[^a-zà-ÿ])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-zà-ÿ])`)); return m ? m.index : Infinity; }));
+    if (at < Infinity) found.push([at, id]);
+  }
+  ids.push(...found.sort((a, b) => a[0] - b[0]).map((f) => f[1]));
   const links = [];
   for (const id of ids.map((x) => x.trim().toLowerCase())) {
     const p = PROJECTS.find((q) => q.id === id);
