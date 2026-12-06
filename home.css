@@ -65,7 +65,6 @@ body.home .hero-live { position: relative; overflow: hidden; isolation: isolate;
 .letter-hi { margin-bottom: 16px !important; font: 700 1.55rem/1.2 "Kalam", cursive; color: var(--accent); text-wrap: balance; }   /* big greeting again (3 Dec 2026, user's screenshot) */   /* same size as "Enjoy your visit!" (handwriting reads like the letter text at this size), in blue (user, 3 Dec 2026); balance: a wrapped greeting never leaves one word alone */
 .letter-body { font-size: 0.98rem; line-height: 28px; color: var(--text); text-align: justify; }   /* 28px = the ruled lines. 6 Dec 2026 (general agent, user): 3 paragraphs, justified (a first-line indent was tried and refused; a gap would break the ruled lines and make the note taller), letter 620px wide (was 560px) so it takes fewer lines (text-wrap: pretty removed: with justify it left wide gaps between words) */
 .letter-body, .letter-bye { background: repeating-linear-gradient(180deg, transparent 0 27px, #eef1f8 27px 28px); }   /* one rule under each line of text */
-.letter-body { text-wrap: pretty; }   /* no word alone on the last line of a paragraph ("role." was, Web Designer, 6 Dec 2026) */
 .letter-body + .letter-body { margin-top: 10px; }   /* space between paragraphs, smaller than the 16px under the greeting (user, 6 Dec 2026) */
 .letter-bye { margin-top: 10px !important; font: 700 1.15rem/28px "Kalam", cursive; color: var(--text); }
 .letter-sign { margin: -6px 6px 0 0 !important; text-align: right; font: 2rem/1 "Patrick Hand", cursive; color: var(--accent); transform: rotate(-4deg); }
