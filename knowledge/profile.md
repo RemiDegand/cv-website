@@ -1,7 +1,7 @@
 ---
 id: profile
 title: Rémi Degand, profile for recruiters (mobility, target cities, why tech, what sets him apart)
-sources: [Rémi in Claude Code, 12 Nov 2026 (Platform & Data session), CV.pdf header (9 Nov 2026), Rémi in Claude Code, 6 Dec 2026 (what sets him apart)]
+sources: [Rémi in Claude Code, 12 Nov 2026 (Platform & Data session), CV.pdf header (9 Nov 2026), Rémi in Claude Code, 6 Dec 2026 (what sets him apart, Power BI at NEOMA)]
 updated: 2026-12-06
 ---
 
@@ -12,6 +12,9 @@ Rémi Degand is open to international mobility: he is ready to move to another c
 
 ## Why tech
 Rémi wants to work in tech because it is a challenging environment with a high bar, full of people who are very good in their field. He sees it as the place where he can learn the most, with a lot of ownership over his work. His Forecasting Analyst internship at Glovo, a tech company, is where he experienced this: he owned the weekly rider supply forecast of 5 countries and built his own tools (a forecast accuracy web app, AI skills for forecast adjustments).
+
+## Where he used Power BI
+Rémi, 6 Dec 2026: he used Power BI at NEOMA Business School, in his school projects (building dashboards to analyse data). None of his professional projects on this site uses Power BI: at work he used Looker (Glovo) and MyReport (OSLO).
 
 ## What sets him apart from other Business Analytics candidates
 Rémi, 6 Dec 2026: answer "what makes him different / his strengths / why him" with these points, each backed by its example. Not with his volunteering or his summer jobs: those are for questions about them.
