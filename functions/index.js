@@ -63,7 +63,7 @@ const NAMES = {
   "contact": ["contact page", "page contact", "contacter rémi", "contact rémi"],
   "forecasting-web-app": ["forecast accuracy web app", "web app de précision", "web app", "ai-powered dashboard"],
   "ai-forecast-adjustments": ["forecast adjustments", "ajustements du forecast", "ai skill", "skill ia", "skills ia", "ajustements par ia", "adjustments with ai"],
-  "cash-flow-tools": ["cash flow calculation", "calcul du cash flow", "calcul des flux de trésorerie", "cash flow of 3 entities", "cash flow de 3 entités"],
+  "cash-flow-tools": ["cash flow calculation", "calcul du cash flow", "calcul des flux de trésorerie", "cash flow of 3 entities", "cash flow de 3 entités", "cash flow tool", "cash flow tools", "outils de trésorerie", "outil de trésorerie", "gestion de trésorerie", "calcul de trésorerie"],
   "vat-automation": ["vat", "tva"],
   "aged-receivables": ["aged receivables", "balance âgée"],
   "sales-performance-reporting": ["production schedule", "planning de production", "sales reporting", "reporting commercial"],
