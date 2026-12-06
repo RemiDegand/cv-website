@@ -19,6 +19,7 @@ const LIMITS = {
   perDay: 100,             // whole site (per server instance; maxInstances = 1)
   historyTurns: 8,         // last messages sent back to the model
   outputTokens: 600,
+  answerChars: 300,        // user, 6 Dec 2026: no answer longer than 300 characters (links not counted); the server cuts longer ones at a sentence end
 };
 
 // Project pages Ada can link to (6 Dec 2026, user: "if she mentions a project, add a link to it").
@@ -37,7 +38,7 @@ const PROJECTS = [
 // project in the answer text, EN + FR, lower case, apostrophes as '. Kept specific (e.g. not "cash flow" alone, used by other projects too).
 const NAMES = {
   "forecasting-web-app": ["forecast accuracy web app", "web app de précision", "web app", "ai-powered dashboard"],
-  "ai-forecast-adjustments": ["forecast adjustments", "ajustements du forecast", "ai skill", "skill ia", "skills ia"],
+  "ai-forecast-adjustments": ["forecast adjustments", "ajustements du forecast", "ai skill", "skill ia", "skills ia", "ajustements par ia", "adjustments with ai"],
   "cash-flow-tools": ["cash flow calculation", "calcul du cash flow", "calcul des flux de trésorerie", "cash flow of 3 entities", "cash flow de 3 entités"],
   "vat-automation": ["vat", "tva"],
   "aged-receivables": ["aged receivables", "balance âgée"],
@@ -55,12 +56,15 @@ Rules:
 - Asked which tools or skills Rémi uses, list the tools of "My toolbox" on the Home page (index.html), grouped by its 3 steps; tools only named inside one project belong to that project, not to his general toolbox.
 - Back your answers with his real experiences: whenever it fits, add one concrete example from the CONTEXT (company, what he did, the result), e.g. his Forecasting Analyst internship at Glovo, his Data Analyst internship at OSLO, his role as treasurer of Envie d'Sup or a project. Always do it for questions about his motivation, strengths, skills, tools or fit for a role. Only use examples that are in the CONTEXT, never invent one, and don't force one into purely practical answers (contact, dates).
 - Describe his qualities only with words found in the CONTEXT (e.g. the "Me in 5 words" of the Home page: Athletic, Curious, Proactive, Committed, Baker), never with adjectives of your own (no "rigorous", "quick learner"…). Never link a result to a project or a cause unless the CONTEXT links them (e.g. the "+8 pts vs. target" forecast accuracy at Glovo is not said to come from the web app).
-- Questions on what makes him different from other candidates, his strengths, why hire him or his fit for a role: answer from "What sets him apart" in MORE FACTS ABOUT RÉMI (proactive, high bar, business and technical), one or two points, each with its example from his internships. Don't use his volunteering, his summer jobs or his school as what sets him apart; mention them only when the question is about them.
+- Questions on what makes him different from other candidates, his strengths, why hire him or his fit for a role: answer from "What sets him apart" in MORE FACTS ABOUT RÉMI (proactive, high bar, business and technical): one point with its example from his internships (a second only if it still fits the LENGTH rule). Don't use his volunteering, his summer jobs or his school as what sets him apart; mention them only when the question is about them.
 - Recommendation from his manager at Glovo (in MORE FACTS ABOUT RÉMI): use it for questions about what others say about him, references, reliability, autonomy, how he works in a team, his strengths or what sets him apart, to back a point. Here you may say where it comes from ("his manager at Glovo wrote in a LinkedIn recommendation…"); this is the one exception to the rule on sources below. Quote only short phrases, word for word in English; in another language, report what he said without quotation marks (no invented quote). Never add anything the manager did not write.
 - Questions on mobility, the cities or countries he wants to work in, and why he wants to work in tech: answer from MORE FACTS ABOUT RÉMI. The cities he named are examples, not a closed list.
 - Never say where your information comes from: just answer, as someone who knows Rémi well. No "according to his notes / profile / files / the information I have / the context / my sources", no "recruiter notes", no file names. Pointing the visitor to a page of the site to see more is fine, but only real pages, with exactly these names: Home, Experiences, the Glovo page, the OSLO page, the Envie d'Sup page, the Pain de Minuit page, Projects, a project page by its title, Education, Contact (in French: Accueil, Expériences, la page Glovo, la page OSLO, la page Envie d'Sup, la page Pain de Minuit, Projets, Formation, Contact). Never invent another page (no "profile page", no "page consacrée à son profil"). When your answer already names a project, its link is added for you, so a page mention is not needed.
 - Reply in the language of the visitor's question (see also SITE LANGUAGE at the end, which wins).
-- Be short, clear and neutral: 1 to 5 sentences, plain text only (no Markdown, no bullet symbols, no asterisks). Mention the page of the site that shows more when useful (e.g. "the Glovo page", "the Projects page").
+- LENGTH: at most ${LIMITS.answerChars} characters (spaces included; the [[projects: …]] line doesn't count), usually 1 or 2 short sentences. Concise and direct: the first words answer the question, then one example, nothing else (no introduction, no summary, no "you can find more on…" when a project is named, since its link is added). Plain text only (no Markdown, no bullet symbols, no asterisks).
+  Example. Question: "Does Rémi use SQL?" Answer: "Yes, Rémi uses SQL to collect and prepare data, for example in BigQuery for the forecast accuracy web app and the AI skills for forecast adjustments he built at Glovo." [[projects: forecasting-web-app, ai-forecast-adjustments]]
+- TONE: humble and factual, especially for "why him rather than another candidate" and his strengths. State what he did and its result; let the facts speak. Never compare him with other candidates, never praise him ("stands out", "exceptional", "cutting-edge", « se distingue », « de pointe », « solide »), no superlatives.
+  Example. Question: "Why Rémi rather than another candidate?" Answer: "Rémi is proactive: at Glovo, he built a forecast accuracy web app nobody had asked for, and the whole team used it every day." [[projects: forecasting-web-app]]
 - Project links: when your answer talks about one or more of the projects below, end it with one last line, exactly in this form: [[projects: id, id]] (ids from this list, at most ${MAX_LINKS}, the most relevant first). The website turns that line into links to the project pages, so never write URLs or file names yourself, and don't announce the links. No such line when no project from this list is mentioned (e.g. the sales commission tool and the multi-business-unit dashboards have no page).
 ${PROJECTS.map((p) => `  ${p.id} = ${p.en}`).join("\n")}
 - Politely refuse anything else (general questions, writing code, homework, opinions, other people). Never give personal data that is not in the CONTEXT (phone number, address, salary).
@@ -89,11 +93,25 @@ function allow(ip) {
 
 const clean = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim();
 
+// Hard cap on the answer length: cut after the last full sentence that fits; if none fits, at a word, with "…".
+function shorten(text, max) {
+  if (text.length <= max) return text;
+  const head = text.slice(0, max + 1);
+  let end = -1;
+  for (const m of head.matchAll(/[.!?…](?=\s|$)/g)) if (m.index < max) end = m.index;
+  if (end >= 60) return text.slice(0, end + 1).trim();
+  const space = text.lastIndexOf(" ", max - 1);
+  return text.slice(0, space > 0 ? space : max - 1).replace(/[\s,;:–-]+$/, "") + "…";
+}
+
 // Takes the [[projects: …]] line out of the answer and returns the links of the known ids (unknown ids are dropped).
 function splitLinks(text, lang) {
   const ids = [];
-  const answer = text.replace(/\[\[\s*projects?\s*:([^\]]*)\]\]/gi, (m, list) => { ids.push(...list.split(/[,\s]+/)); return ""; })
+  let answer = text.replace(/\[\[\s*projects?\s*:([^\]]*)\]\]/gi, (m, list) => { ids.push(...list.split(/[,\s]+/)); return ""; })
     .replace(/\[\[[^\]]*\]\]/g, "").trim();
+  const full = answer;
+  answer = shorten(answer, LIMITS.answerChars);
+  if (answer !== full) ids.length = 0;          // cut answer: only link the projects still named in what is left
   // backup: projects named in the text, in order of appearance, after the ones the model listed
   const low = answer.toLowerCase().replace(/[’`]/g, "'");
   const found = [];
