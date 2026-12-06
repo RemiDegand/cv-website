@@ -165,11 +165,11 @@ ${cards(["sales-performance-reporting"])}
     mission: "Ensure rigorous financial management of the association, for <strong>229 students</strong>.",
     did: [
       "<strong>Budget forecasts</strong> built and monitored to stay within the allocated envelopes.",
-      "<strong>Expenses tracked</strong> and over 84 supplier invoices processed.",
+      "<strong>Expenses tracked</strong> and over 86 supplier invoices processed.",
       "<strong>Cost analysis</strong> by class and activity type (workshops, cultural outings, trips), to know the resources needed for each student and prepare the next year's grant applications.",
     ],
     projects: [],
-    figures: [["€49k", "public budget managed"], ["84", "supplier invoices processed"], ["100%", "program execution"]],
+    figures: [["€49k", "public budget managed"], ["86", "supplier invoices processed"], ["100%", "program execution"]],
     tools: ["Google Sheets"],   // user, 7 Nov 2026
     skills: ["Budgeting", "Forecasting", "Cost analysis"],
     // Same structure as Glovo (user, 7 Nov 2026): My mission / My tasks / My impact. €49k in the context (user), so not repeated
@@ -198,7 +198,7 @@ ${cards(["sales-performance-reporting"])}
               <!-- A list like the Impact of the project pages, not the blue figure tiles (user, 7 Nov 2026) -->
               <ul class="project-did reveal-stagger">
                 <li><strong>100% of the program</strong> carried out, within the budget.</li>
-                <li><strong>84 supplier invoices</strong> processed.</li>
+                <li><strong>86 supplier invoices</strong> processed.</li>
               </ul>
             </div>
             <div class="block-part reveal">

@@ -183,8 +183,6 @@
  "<strong>4</strong> business units supported": "<strong>4</strong> business units accompagnées",
  "<strong>4</strong> topics: investment profitability, management control, costs, financial analysis": "<strong>4</strong> thèmes : rentabilité des investissements, contrôle de gestion, coûts, analyse financière",
  "<strong>5</strong> countries forecast weekly": "<strong>5</strong> pays couverts par le forecast hebdomadaire",
- "<strong>84 supplier invoices</strong> processed.": "<strong>84 factures fournisseurs</strong> traitées.",
- "<strong>84</strong> supplier invoices processed": "<strong>84</strong> factures fournisseurs traitées",
  "<strong>8</strong> workshops designed for 9th graders": "<strong>8</strong> ateliers conçus pour des élèves de 3e",
  "<strong>A dedicated forecast accuracy tool</strong>, used daily by the whole team, with dashboards and reports on the forecast accuracy of every zone.": "<strong>Un outil dédié à la précision du forecast</strong>, utilisé au quotidien par toute l’équipe, avec des dashboards et des rapports sur la précision du forecast de chaque zone.",
  "<strong>A realistic monthly view</strong> of performance, that follows the company's actual activity.": "<strong>Une vue mensuelle réaliste</strong> de la performance, fidèle à l’activité réelle de l’entreprise.",
@@ -693,7 +691,7 @@
  "Forecast accuracy web app · simulation": "Web app de précision du forecast · simulation",
  "Forecast accuracy web app: a web app specialised in forecast accuracy, with alerts and AI analysis, by Rémi Degand at Glovo.": "Une web app dédiée à la précision du forecast, avec des alertes et une analyse IA, conçue par Rémi Degand chez Glovo.",
  "Forecaster": "",
- "Forecaster in the Supply Ops department for the PLECA market. Forecasted weekly rider supply and designed tools to make processes more efficient.": "Forecaster au sein du département Supply Ops, sur le marché PLECA. Forecast hebdomadaire de l’offre de livreurs et conception d’outils pour gagner en efficacité.",
+ "Forecaster in the Supply Ops department for the PLECA market. Forecasted weekly rider supply and designed tools to make processes more efficient.": "Forecaster au sein du département Supply Ops, sur le marché PLECA. Forecast hebdomadaire du nombre de livreurs nécessaires et conception d’outils pour gagner en efficacité.",
  "Forecasting": "",
  "Forecasting Analyst Intern": "Forecasting Analyst (stage)",
  "Forecasting Analyst Intern at Glovo | Rémi Degand": "Stage de Forecasting Analyst chez Glovo | Rémi Degand",
@@ -1631,5 +1629,7 @@
  "I like to grow in a stimulating, challenging environment where I can take ownership.": "J’aime évoluer dans un environnement stimulant et exigeant, où je peux prendre des responsabilités et porter mes sujets.",
  "Currently in the final year of my Master in Management at NEOMA Business School, majoring in Business Analytics, I'm looking for a Data Analyst role in a data-driven company.": "Actuellement en dernière année de Master à NEOMA, en Programme Grande École, spécialisation Business Analytics, je suis à la recherche d’un poste de Data Analyst dans une entreprise data-driven.",
  "I'm available from May 2027 for a final internship, a VIE or a first full‑time role.": "Je suis disponible à partir de mai 2027 pour un stage de fin d’études, un VIE ou un premier CDI.",
- "I'll let you discover my experiences.": "Je vous laisse découvrir mes expériences."
+ "I'll let you discover my experiences.": "Je vous laisse découvrir mes expériences.",
+ "<strong>86 supplier invoices</strong> processed.": "<strong>86 factures fournisseurs</strong> traitées.",
+ "<strong>86</strong> supplier invoices processed": "<strong>86</strong> factures fournisseurs traitées"
 }

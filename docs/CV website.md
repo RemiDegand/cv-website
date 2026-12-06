@@ -854,6 +854,8 @@ _LinkedIn wins when dates conflict._
 | Target role | Demand / Supply planning / S&OP intern | "Data & Business Analyst" (tech) |
 | NEOMA major | Data Analysis and Supply Chain? | M1 Data Analysis & Supply Chain, M2 MSc Business Analytics |
 | Treasurer | "Cordée de la réussite", Jan–Jun 2025, 86 invoices | "Envie d'Sup", Dec 2024–Jun 2025, 84 invoices |
+
+**New CV (user, 6 Dec 2026):** `CV.pdf` replaced by the user's new CV (file given as "CV Rémi Degand.pdf", renamed `CV.pdf` so the Contact button, `firebase.json` and shared links keep working; still downloads as `Remi-Degand-CV.pdf`). Settled the same day (user): the site now says **86 supplier invoices** (Experiences card, Treasurer page via `tools/build-experience-pages.js`, FR); the **€49,000 budget is public** (fine on the CV and the site); "Cordées de la réussite" (CV) vs "Envie d'Sup" (site): user doesn't mind, leave both. **French Glovo card** (Experiences): "Forecast hebdomadaire du nombre de livreurs nécessaires" (was "de l’offre de livreurs"; other pages still say "offre de livreurs").
 | Typo | "S&0P" (zero) | "S&OP" |
 
 ## Resources
