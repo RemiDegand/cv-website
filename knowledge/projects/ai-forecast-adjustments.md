@@ -7,7 +7,7 @@ experience: Forecasting Analyst Intern, Global Operations / Supply Ops, Glovo (M
 category: Automation
 on_site: true
 page: project-ai-forecast-adjustments.html
-tools: [LLMs (Gemini, Claude), AI agent (OpenCode only), Prompt engineering, BigQuery (SQL), Python, GitHub]
+tools: [LLM (Gemini), AI agent (OpenCode only), Prompt engineering, BigQuery (SQL), Python, GitHub]
 sources: [projects/AI Skills for forecast adjsutments/Content.docx (written by Rémi, 30 Oct 2026; local only), projects/AI Skills for forecast adjsutments/Example.xlsx (the old Google Sheet, random values; local only), docs/CV website.md (Glovo summary), linkedin-glovo-description.md]
 updated: 2026-12-06
 ---
@@ -27,7 +27,7 @@ Rémi was Forecasting Analyst Intern in Glovo's Supply Ops department for the PL
 - The same adjustments were already written in sentences, because they are sent to the local teams and kept as a history.
 
 ## What I built
-An AI skill shared with the forecasting team, hosted on GitHub, run with the AI agent OpenCode (OpenCode only, no other agent: Rémi, 7 Dec 2026):
+An AI skill shared with the forecasting team, hosted on GitHub, run with the AI agent OpenCode and the LLM Gemini (OpenCode only, no other agent; Gemini as the LLM: Rémi, 7 Dec 2026):
 - UTR = Utilization Rate (Rémi, 7 Dec 2026): the forecast parameter these adjustments change, by zone, day and hour.
 - The forecaster pastes the adjustment sentences already written for the local teams, e.g. "Increase UTR by 0.2 for Mon to Thu for LVI" or "Decrease UTR by 10% for weekends".
 - The AI has access to the BigQuery table and a query to get the current values (current UTR); the query result comes as JSON to avoid hallucinations.
@@ -48,7 +48,7 @@ The website shows a simulation ("How it started"): the forecaster has next week'
 The forecasting team (every forecaster, according to Rémi's document).
 
 ## Tools
-LLMs (Gemini, Claude, from Rémi's Glovo tools list), AI agent (OpenCode only), prompt engineering (the skill's rules and examples), BigQuery (SQL query), GitHub. Before: Google Sheets with Apps Script.
+LLM (Gemini), AI agent (OpenCode only), prompt engineering (the skill's rules and examples), BigQuery (SQL query), GitHub. Before: Google Sheets with Apps Script.
 
 ## Questions a recruiter might ask
 - **Has Rémi worked with AI at Glovo?** → Yes: he created an AI skill that turns written forecast adjustments into the forecasting tool's import file, and built a forecasting web app with AI-generated analysis and a chatbot.
@@ -57,7 +57,7 @@ LLMs (Gemini, Claude, from Rémi's Glovo tools list), AI agent (OpenCode only), 
 
 ## Open questions
 - JSON: Rémi's document says the query result comes as JSON to avoid hallucinations; on 31 Oct he described JSON code given to the AI to do the calculation. Is it the same thing, or two things?
-- Which LLM ran inside OpenCode? (OpenCode only: confirmed by Rémi, 7 Dec 2026.) The page explains "UTR" nowhere yet: UTR = Utilization Rate (Rémi, 7 Dec 2026), for the General agent.
+- Confirmed by Rémi, 7 Dec 2026: OpenCode only, with Gemini as the LLM (the page still lists "LLMs (Gemini, Claude)", for the General agent). The page explains "UTR" nowhere yet: UTR = Utilization Rate (Rémi, 7 Dec 2026), for the General agent.
 - Time the new process takes (to state the time saved precisely), and how many zones a week.
 - The "Impact" paragraph of Content.docx talks about VAT (copied from the VAT project): what should it say?
 - The "How it started" simulation (zones Lille, Paris, Marseille and their sentences, Paris values) was written by Claude from the docx examples: to confirm. Zone IDs in the export (Lille 4, Paris 5) are illustrative. The zones are French cities on purpose (8 Nov 2026, user): Glovo does not operate in France, so the data stay anonymous.
