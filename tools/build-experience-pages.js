@@ -28,6 +28,18 @@ const experiences = [
     // Order chosen by the user (3 Nov 2026)
     tools: ["LLMs (Gemini, Claude)", "AI agents (OpenCode)", "BigQuery (SQL)", "Looker", "Google Sheets (Apps Script)"],
     skills: ["Demand forecasting", "Descriptive & diagnostic analysis", "Stakeholder management", "Process automation", "Prompt engineering"],
+    // Recommendation from the user's manager, as written on LinkedIn on 16 Oct 2026 (given by the user, 6 Dec 2026). Shown in a window
+    // opened by a button on the first screen (Web Designer). Kept in English on the French site: his own words. <b> = highlights, not in the original.
+    recommendation: {
+      name: "Matías Salvati", initials: "MS", role: "Regional Head of Operations PLECA at Glovo",
+      relation: "My direct manager", date: "16 Oct 2026", link: "https://www.linkedin.com/in/remi-degand/details/recommendations/",
+      text: [
+        "I managed Rémi on the Forecast team at Glovo, and it's been great to see how much he's grown in that time.",
+        "He started out taking on specific projects, like automating capacity planning for Poland and building a forecasting dashboard for Ukraine, and he delivered them quickly. More recently he built an AI-powered dashboard that the rest of the team started using on their own, without anyone asking them to. For me that says a lot: <b>he builds things people actually find useful.</b>",
+        "When a teammate was away, <b>Rémi ran Forecasting on his own</b> and handled everything that came his way. Day to day, he's someone you can count on. He's on time, on top of his work, and quick to respond. He also regularly asks how he can improve, and he means it.",
+        "Any team would be lucky to have him. <b>I'd happily work with Rémi again.</b>",
+      ],
+    },
     // Structure asked by the user (3 Nov 2026): My mission / My tasks / My impact. Source: Experiences/Glovo/Content.docx (kept on my PC only).
     parts: (projectCards, cardList) => [
       ["My mission", `
@@ -364,6 +376,7 @@ ${x.figures.map(([k, v]) => `                <li><strong>${esc(k)}</strong><span
             </div>`]];
   const parts = (x.parts ? x.parts(projectCards, cardList, cardsFor, cards) : defaultParts()).map(([t, b]) => [t, b.replace("TOOLS", x.tools.map((t) => `<li>${esc(t)}</li>`).join("")).replace("SKILLS", (x.skills || []).map((t) => `<li>${esc(t)}</li>`).join(""))]);
   total = parts.length;
+  const reco = x.recommendation;   // optional: a manager's recommendation, opened in a window from the first screen
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -413,7 +426,8 @@ ${x.figures.map(([k, v]) => `                <li><strong>${esc(k)}</strong><span
 
           <dl class="project-facts">
 ${x.facts.map(([k, v]) => `            <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("\n")}
-          </dl>
+          </dl>${reco ? `
+          <button type="button" class="reco-open" aria-haspopup="dialog"><span class="reco-open-icon" aria-hidden="true">❝</span>Recommendation from my manager</button><!-- opens the letter below (Web Designer, 6 Dec 2026) -->` : ""}
           <a href="#block-1" class="page-scroll"><span class="page-scroll-mouse" aria-hidden="true"></span>Scroll to explore</a>
         </div>
 
@@ -429,7 +443,23 @@ ${parts.map(([t], k) => `          <a href="#block-${k + 1}"><span class="block-
           ${next ? `<a href="experience-${next.id}.html" class="project-pager-next"><span>Next experience →</span>${esc(next.title)} · ${esc(next.company)}</a>` : "<span></span>"}
         </nav>
       </div>
-    </section>
+    </section>${reco ? `
+
+    <!-- Recommendation letter: a window over the page (<dialog>, opened by .reco-open; reco.js, styles in experience-pages.css; Web Designer, 6 Dec 2026) -->
+    <dialog class="reco-dialog" aria-labelledby="reco-title" style="--brand: ${x.brand}">
+      <div class="reco-card">
+        <button type="button" class="reco-close" aria-label="Close">×</button>
+        <p class="reco-kicker"><span class="reco-mark" aria-hidden="true">❝</span><span id="reco-title">Recommendation letter</span></p>
+        <div class="reco-text" lang="en" translate="no">
+${reco.text.map((p) => `          <p>${p}</p>`).join("\n")}
+        </div>
+        <footer class="reco-by">
+          <span class="reco-avatar" aria-hidden="true">${reco.initials}</span>
+          <div><p class="reco-name" translate="no">${esc(reco.name)}</p><p class="reco-role" translate="no">${esc(reco.role)}</p><p class="reco-meta">${esc(reco.relation)} · ${esc(reco.date)}</p></div>
+          <a href="${reco.link}" class="reco-link" target="_blank" rel="noopener">See on LinkedIn ↗</a>
+        </footer>
+      </div>
+    </dialog>` : ""}
   </main>
 
   <footer class="footer">
@@ -441,7 +471,8 @@ ${parts.map(([t], k) => `          <a href="#block-${k + 1}"><span class="block-
   <script src="script.js"></script>
   <script src="lang.js" defer></script><!-- EN | FR switch, top right of the menu (9 Nov 2026) -->
   <script src="chatbot.js" defer></script><!-- AI assistant: bubble bottom right + welcome animation (3 Nov 2026) -->
-  <script src="motion.js" defer></script><!-- pauses looping animations off screen or in a hidden tab (3 Dec 2026) -->
+  <script src="motion.js" defer></script><!-- pauses looping animations off screen or in a hidden tab (3 Dec 2026) -->${reco ? `
+  <script src="reco.js" defer></script><!-- recommendation letter window (6 Dec 2026) -->` : ""}
 </body>
 </html>
 `;

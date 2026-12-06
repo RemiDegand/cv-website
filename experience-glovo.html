@@ -50,6 +50,7 @@
             <div><dt>Where</dt><dd>Barcelona, Spain</dd></div>
             <div><dt>Timing</dt><dd>Gap year · 2nd internship</dd></div>
           </dl>
+          <button type="button" class="reco-open" aria-haspopup="dialog"><span class="reco-open-icon" aria-hidden="true">❝</span>Recommendation from my manager</button><!-- opens the letter below (Web Designer, 6 Dec 2026) -->
           <a href="#block-1" class="page-scroll"><span class="page-scroll-mouse" aria-hidden="true"></span>Scroll to explore</a>
         </div>
 
@@ -145,6 +146,25 @@
         </nav>
       </div>
     </section>
+
+    <!-- Recommendation letter: a window over the page (<dialog>, opened by .reco-open; reco.js, styles in experience-pages.css; Web Designer, 6 Dec 2026) -->
+    <dialog class="reco-dialog" aria-labelledby="reco-title" style="--brand: #FED42A">
+      <div class="reco-card">
+        <button type="button" class="reco-close" aria-label="Close">×</button>
+        <p class="reco-kicker"><span class="reco-mark" aria-hidden="true">❝</span><span id="reco-title">Recommendation letter</span></p>
+        <div class="reco-text" lang="en" translate="no">
+          <p>I managed Rémi on the Forecast team at Glovo, and it's been great to see how much he's grown in that time.</p>
+          <p>He started out taking on specific projects, like automating capacity planning for Poland and building a forecasting dashboard for Ukraine, and he delivered them quickly. More recently he built an AI-powered dashboard that the rest of the team started using on their own, without anyone asking them to. For me that says a lot: <b>he builds things people actually find useful.</b></p>
+          <p>When a teammate was away, <b>Rémi ran Forecasting on his own</b> and handled everything that came his way. Day to day, he's someone you can count on. He's on time, on top of his work, and quick to respond. He also regularly asks how he can improve, and he means it.</p>
+          <p>Any team would be lucky to have him. <b>I'd happily work with Rémi again.</b></p>
+        </div>
+        <footer class="reco-by">
+          <span class="reco-avatar" aria-hidden="true">MS</span>
+          <div><p class="reco-name" translate="no">Matías Salvati</p><p class="reco-role" translate="no">Regional Head of Operations PLECA at Glovo</p><p class="reco-meta">My direct manager · 16 Oct 2026</p></div>
+          <a href="https://www.linkedin.com/in/remi-degand/details/recommendations/" class="reco-link" target="_blank" rel="noopener">See on LinkedIn ↗</a>
+        </footer>
+      </div>
+    </dialog>
   </main>
 
   <footer class="footer">
@@ -157,5 +177,6 @@
   <script src="lang.js" defer></script><!-- EN | FR switch, top right of the menu (9 Nov 2026) -->
   <script src="chatbot.js" defer></script><!-- AI assistant: bubble bottom right + welcome animation (3 Nov 2026) -->
   <script src="motion.js" defer></script><!-- pauses looping animations off screen or in a hidden tab (3 Dec 2026) -->
+  <script src="reco.js" defer></script><!-- recommendation letter window (6 Dec 2026) -->
 </body>
 </html>
