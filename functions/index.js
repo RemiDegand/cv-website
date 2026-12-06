@@ -66,7 +66,7 @@ const NAMES = {
   "cash-flow-tools": ["cash flow calculation", "calcul du cash flow", "calcul des flux de trésorerie", "cash flow of 3 entities", "cash flow de 3 entités", "cash flow tool", "cash flow tools", "outils de trésorerie", "outil de trésorerie", "gestion de trésorerie", "calcul de trésorerie"],
   "vat-automation": ["vat", "tva"],
   "aged-receivables": ["aged receivables", "balance âgée"],
-  "sales-performance-reporting": ["production schedule", "planning de production", "sales reporting", "reporting commercial"],
+  "sales-performance-reporting": ["production schedule", "planning de production", "sales reporting", "reporting commercial", "reporting de production", "production reporting", "suivi de production"],
   "revenue-recognition": ["revenue recognition", "reconnaissance du chiffre d'affaires", "reconnaissance du revenu"],
 };
 // Experience pages from the name of the company: only when the answer has no other link (most answers name Glovo or OSLO)
