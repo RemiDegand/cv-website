@@ -20,7 +20,19 @@ const LIMITS = {
   historyTurns: 8,         // last messages sent back to the model
   outputTokens: 600,
   answerChars: 300,        // user, 6 Dec 2026: no answer longer than 300 characters (links not counted); the server cuts longer ones at a sentence end
+  deepChars: 600,          // user, 6 Dec 2026: technical or "how / explain" questions get a detailed answer (see isDeep)
 };
+
+// A technical or deep question ("Explain how he used Python at Glovo", « Comment fonctionne la web app ? »): the server
+// adds a note to the question and allows LIMITS.deepChars. Not "how many / how old / how to contact" (simple facts).
+function isDeep(q) {
+  const t = q.toLowerCase()
+    .replace(/\bhow (many|much|old|long|can i|do i|to contact|to reach)\b/g, "")
+    .replace(/\bcomment (le |la )?(contacter|joindre)\b/g, "");
+  // whole words only: (?<![a-zà-ÿ]) also works before an accented letter, where \b does not
+  return /(?<![a-zà-ÿ])(how|explain\w*|in detail|details?|detailed|technical(ly)?|walk me through|step by step|in depth|under the hood|architecture|comment|expliqu\w*|détail\w*|techniqu\w*|en profondeur|étape par étape|fonctionne\w*)(?![a-zà-ÿ])/.test(t);
+}
+const DEEP_NOTE = "\n\n[DEEP QUESTION: technical or detailed answer allowed, see LENGTH]";
 
 // Pages Ada can link to (6 Dec 2026, user: "if she mentions a project, add a link to it"; then experience pages,
 // the Glovo recommendation letter and Contact). The model only writes ids in a last line [[links: id, id]]; the server
@@ -86,7 +98,9 @@ Rules:
 - Questions on mobility, the cities or countries he wants to work in, and why he wants to work in tech: answer from MORE FACTS ABOUT RÉMI. The cities he named are examples, not a closed list.
 - Never say where your information comes from: just answer, as someone who knows Rémi well. No "according to his notes / profile / files / the information I have / the context / my sources", no "recruiter notes", no file names. Pointing the visitor to a page of the site to see more is fine, but only real pages, with exactly these names: Home, Experiences, the Glovo page, the OSLO page, the Envie d'Sup page, the Pain de Minuit page, Projects, a project page by its title, Education, Contact (in French: Accueil, Expériences, la page Glovo, la page OSLO, la page Envie d'Sup, la page Pain de Minuit, Projets, Formation, Contact). Never invent another page (no "profile page", no "page consacrée à son profil"). When your answer already names a project or a page from the links list below, its link is added for you, so a page mention is not needed.
 - Reply in the language of the visitor's question (see also SITE LANGUAGE at the end, which wins).
-- LENGTH: at most ${LIMITS.answerChars} characters (spaces included; the [[links: …]] line doesn't count), usually 1 or 2 short sentences. Concise and direct: the first words answer the question, then one example, nothing else (no introduction, no summary, no "you can find more on…" when a project is named, since its link is added). Plain text only (no Markdown, no bullet symbols, no asterisks).
+- DEEP QUESTIONS: when the visitor's last message ends with "[DEEP QUESTION…]" (a technical question, or one asking how he did something, to explain or for details), answer the exact question in up to ${LIMITS.deepChars} characters, 3 to 5 sentences: explain HOW he did it, step by step, with the specific details of the project facts (what each tool did, what was built, how it works, what it changed). No general sentence that only names tools. Never mention the note itself.
+  Example. Question: "Explain how he used Python at Glovo." Answer: "At Glovo, Rémi used Python in two ways. For the AI analysis of his forecast accuracy web app, a Python script runs every morning at 9:00: it launches BigQuery queries that collect the data, gives them to an AI agent that writes a day-by-day diagnostic of each zone's forecast accuracy variation, and keeps a token limit. The final version of the web app, hosted on Google Cloud Run, is also coded in Python. For his AI skills for forecast adjustments, he used Python to build the JSON file the AI agent works from." [[links: forecasting-web-app, ai-forecast-adjustments]]
+- LENGTH (other questions): at most ${LIMITS.answerChars} characters (spaces included; the [[links: …]] line doesn't count), usually 1 or 2 short sentences. Concise and direct: the first words answer the question, then one example, nothing else (no introduction, no summary, no "you can find more on…" when a project is named, since its link is added). Plain text only (no Markdown, no bullet symbols, no asterisks).
   Example. Question: "Does Rémi use SQL?" Answer: "Yes, Rémi uses SQL to collect and prepare data, for example in BigQuery for the forecast accuracy web app and the AI skills for forecast adjustments he built at Glovo." [[links: forecasting-web-app, ai-forecast-adjustments]]
 - TONE: humble and factual, especially for "why him rather than another candidate" and his strengths. State what he did and its result; let the facts speak. Never compare him with other candidates, never praise him ("stands out", "exceptional", "cutting-edge", « se distingue », « de pointe », « solide »), no superlatives and no intensifiers before a quality ("great", "strong", "real", "very", « grand », « fort », « vrai », « très »): "Rémi is proactive", « Rémi est proactif », not "Rémi shows great initiative" or « un grand sens de l'initiative ».
   Example. Question: "Why Rémi rather than another candidate?" Answer: "Rémi is proactive: at Glovo, he built a forecast accuracy web app nobody had asked for, and the whole team used it every day." [[links: forecasting-web-app]]
@@ -144,12 +158,12 @@ const byPlace = (table, low) => Object.entries(table).map(([id, names]) => [firs
   .filter((f) => f[0] < Infinity).sort((a, b) => a[0] - b[0]).map((f) => f[1]);
 
 // Takes the [[links: …]] line out of the answer (old form [[projects: …]] too) and returns the links of the known ids.
-function splitLinks(text, lang) {
+function splitLinks(text, lang, max = LIMITS.answerChars) {
   const ids = [];
   let answer = text.replace(/\[\[\s*(?:links?|projects?)\s*:([^\]]*)\]\]/gi, (m, list) => { ids.push(...list.split(/[,\s]+/)); return ""; })
     .replace(/\[\[[^\]]*\]\]/g, "").trim();
   const full = answer;
-  answer = shorten(answer, LIMITS.answerChars);
+  answer = shorten(answer, max);
   if (answer !== full) ids.length = 0;          // cut answer: only link what is still named in what is left
   // backup: pages named in the text, in order of appearance, after the ones the model listed
   const low = answer.toLowerCase().replace(/[’`]/g, "'");
@@ -172,7 +186,7 @@ function splitLinks(text, lang) {
   return { answer, links };
 }
 
-function toContents(question, history) {
+function toContents(question, history, note = "") {
   const msgs = (Array.isArray(history) ? history : [])
     .map((m) => ({ role: m && m.who === "user" ? "user" : "model", text: clean(m && m.text).slice(0, 1000) }))
     .filter((m) => m.text);
@@ -180,7 +194,7 @@ function toContents(question, history) {
   if (last && last.role === "user" && last.text === question) msgs.pop();      // chatbot.js already added it
   const recent = msgs.slice(-LIMITS.historyTurns);
   while (recent.length && recent[0].role !== "user") recent.shift();          // start with the visitor
-  recent.push({ role: "user", text: question });
+  recent.push({ role: "user", text: question + note });
   const contents = [];
   for (const m of recent) {                                                   // merge same-role neighbours
     const prev = contents[contents.length - 1];
@@ -228,8 +242,9 @@ exports.ask = onRequest(
     if (!allow(ip)) { res.status(429).json({ error: "Daily limit reached" }); return; }   // chatbot.js falls back to its preview answers
     try {
       const lang = req.body.lang === "fr" ? "fr" : "en";                       // only 2 known values
-      const answer = await callGemini(GEMINI_API_KEY.value(), toContents(question, req.body.history), lang);
-      const { answer: text, links } = splitLinks(answer, lang);
+      const deep = isDeep(question);
+      const answer = await callGemini(GEMINI_API_KEY.value(), toContents(question, req.body.history, deep ? DEEP_NOTE : ""), lang);
+      const { answer: text, links } = splitLinks(answer, lang, deep ? LIMITS.deepChars : LIMITS.answerChars);
       if (!text) throw new Error("Empty answer after links");
       res.json({ answer: text, links });
     } catch (e) {
